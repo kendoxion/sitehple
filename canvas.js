@@ -8,7 +8,7 @@
   const canvas = document.getElementById('pcb-canvas');
   if (!canvas) return;
 
-  const ctx = canvas.getContext('2d', { alpha: false });
+  const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
   const oscReadout = document.getElementById('osc-freq-readout');
@@ -402,9 +402,8 @@
       }
     }
 
-    // Clear frame
-    ctx.fillStyle = COLORS.bg;
-    ctx.fillRect(0, 0, width, height);
+    // Clear frame transparently so background mechanical gears show softly beneath PCB traces
+    ctx.clearRect(0, 0, width, height);
 
     drawBackgroundGrid(parallaxY);
     drawTracesAndNodes(parallaxY, pointer.x * width, pointer.y * height);

@@ -200,10 +200,21 @@
     });
   }
 
-  function positionTabIndicator(activeBtn) {
+  function positionTabIndicator(activeBtn, springAnimate = false) {
     if (!tabIndicator || !activeBtn) return;
-    tabIndicator.style.width = `${activeBtn.offsetWidth}px`;
-    tabIndicator.style.transform = `translateX(${activeBtn.offsetLeft - 4}px)`;
+    const targetW = `${activeBtn.offsetWidth}px`;
+    const targetX = `translateX(${activeBtn.offsetLeft - 4}px)`;
+
+    if (springAnimate && !prefersReduced && window.Motion && typeof window.Motion.animate === 'function') {
+      window.Motion.animate(
+        tabIndicator,
+        { width: targetW, transform: targetX },
+        { type: 'spring', stiffness: 440, damping: 34, mass: 0.85 }
+      );
+    } else {
+      tabIndicator.style.width = targetW;
+      tabIndicator.style.transform = targetX;
+    }
   }
 
   function renderProfessions(filter = 'all', animate = false) {
@@ -303,7 +314,7 @@
         t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
       });
 
-      positionTabIndicator(tab);
+      positionTabIndicator(tab, true);
       renderProfessions(filter, true);
     });
   });

@@ -17,8 +17,12 @@
 <body class="theme-dark">
   <a href="#main-content" class="skip-link">Перейти до основного змісту</a>
 
+  <!-- FIXED MECHANICAL SCROLL-DRIVEN GEAR TRAIN BACKDROP -->
+  <canvas id="mechanical-gears-canvas" class="mechanical-gears-canvas" aria-hidden="true"></canvas>
+
   <!-- FIXED GLASSMORPHISM NAVBAR -->
   <header class="site-header" id="site-header" data-theme="dark">
+    <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
     <div class="header-inner">
       <a href="#hero" class="brand-mark" aria-label="ХПЛЕ — На початок сторінки">
         <span class="status-pulse" aria-hidden="true"></span>
@@ -33,6 +37,10 @@
       </nav>
 
       <div class="header-actions">
+        <span class="mech-hud-pill" aria-hidden="true">
+          <i data-lucide="cog" aria-hidden="true"></i>
+          <span id="mech-angle-readout">000°</span>
+        </span>
         <a href="#application-form" class="btn-nav-cta" data-scroll-target="#application-form">
           <span>Подати заявку</span>
           <i data-lucide="arrow-up-right" aria-hidden="true"></i>
@@ -980,6 +988,7 @@
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 
   <script src="canvas.js"></script>
+  <script src="gears.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
