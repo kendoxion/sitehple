@@ -2795,10 +2795,343 @@ html.lenis body {
   }
 }
 
+/* ==========================================================================
+   IRIDESCENT LIQUID GLASS & SHIMMERING WHITE-GRADIENT TYPOGRAPHY LAYER
+   ========================================================================== */
+
+@keyframes white-liquid-shimmer {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes glass-caustic-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(3%, -2%, 0) scale(1.06);
+    opacity: 0.95;
+  }
+}
+
+@keyframes glass-rim-glint {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  40%, 100% {
+    transform: translateX(220%) skewX(-22deg);
+  }
+}
+
+/* Shimmering White Metallic Gradient on Hero Main Headline */
+.hero-title {
+  filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.45));
+}
+
+.hero-title .line-inner {
+  background-image: linear-gradient(
+    112deg,
+    #FFFFFF 0%,
+    #FFFFFF 22%,
+    #C9DCEF 38%,
+    #FFFFFF 50%,
+    #B4CFE6 64%,
+    #FFFFFF 78%,
+    #E6EEF8 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: white-liquid-shimmer 7s var(--ease-in-out) infinite;
+}
+
+/* Brushed White-Silver Metallic Gradient on Dark Section Headings & Telemetry Numbers */
+.section-heading-dark,
+.terms-heading {
+  background-image: linear-gradient(180deg, #FFFFFF 0%, #F1F6FC 54%, #9DB2C8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.stat-value {
+  background-image: linear-gradient(180deg, #FFFFFF 0%, #E8F0F8 58%, #8FA6BE 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.stat-value-accent {
+  background-image: linear-gradient(180deg, #FFFFFF 0%, #8CF4FF 45%, #00E5FF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hero Telemetry Frosted Glass Capsule */
+.hero-telemetry {
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(0, 229, 255, 0.08) 50%, rgba(255, 255, 255, 0.06) 100%);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 10px 28px rgba(0, 0, 0, 0.3);
+  color: #E2FAFF;
+}
+
+/* Shimmering Glass Specular Glint on Hero Primary CTA */
+.btn-tesla-accent,
+.btn-tesla-white {
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.btn-tesla-accent {
+  background: linear-gradient(135deg, #2CF0FF 0%, #00E5FF 55%, #00C4DC 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 12px 30px rgba(0, 229, 255, 0.24);
+}
+
+.btn-tesla-white {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(236, 242, 249, 0.88) 100%);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 12px 30px rgba(0, 0, 0, 0.24);
+}
+
+.btn-tesla-accent::after,
+.btn-tesla-white::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 48%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  pointer-events: none;
+  animation: glass-rim-glint 6.4s var(--ease-in-out) infinite;
+}
+
+.btn-tesla-white::after {
+  animation-delay: 1.8s;
+}
+
+/* Frosted Liquid Glass Hero Bottom Controls */
+.hero-pause-btn {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.06) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 8px 24px rgba(0, 0, 0, 0.32);
+}
+
+.hero-dots {
+  border-radius: 999px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  padding: 9px 14px;
+}
+
+/* Ambient Optical Refraction Caustics Behind Dark Glass Sections */
+.stats-section,
+.labs-section,
+.admissions-section {
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.stats-section::before,
+.labs-section::before,
+.admissions-section::before {
+  content: '';
+  position: absolute;
+  inset: -12% -8%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(46% 38% at 16% 24%, rgba(0, 229, 255, 0.12) 0%, transparent 70%),
+    radial-gradient(42% 36% at 84% 72%, rgba(255, 90, 31, 0.08) 0%, transparent 72%),
+    radial-gradient(38% 30% at 52% 48%, rgba(255, 255, 255, 0.05) 0%, transparent 68%);
+  animation: glass-caustic-drift 14s var(--ease-in-out) infinite;
+}
+
+/* Iridescent Liquid Glass Dark Panels (Cursor-Reactive Glare) */
+.admission-terms-panel,
+.lab-card,
+.resource-card,
+.form-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(18, 22, 33, 0.62) 38%,
+    rgba(12, 15, 23, 0.72) 100%
+  );
+  backdrop-filter: blur(24px) saturate(185%);
+  -webkit-backdrop-filter: blur(24px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(0, 229, 255, 0.08),
+    0 20px 52px rgba(0, 0, 0, 0.36);
+}
+
+.admission-terms-panel::before,
+.lab-card::before,
+.resource-card::before,
+.form-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    460px circle at var(--mx, 28%) var(--my, 12%),
+    rgba(255, 255, 255, 0.13) 0%,
+    rgba(0, 229, 255, 0.08) 32%,
+    rgba(255, 90, 31, 0.04) 52%,
+    transparent 74%
+  );
+  opacity: 0.72;
+  transition: opacity 240ms ease;
+}
+
+.admission-terms-panel > *,
+.lab-card > *,
+.resource-card > *,
+.form-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Prismatic Crystal Glass on Light Professions Showcase */
+.professions-section {
+  background:
+    radial-gradient(50% 40% at 15% 15%, rgba(0, 229, 255, 0.10) 0%, transparent 65%),
+    radial-gradient(45% 40% at 88% 82%, rgba(255, 90, 31, 0.06) 0%, transparent 65%),
+    var(--bg-light);
+}
+
+.tesla-tabs {
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.66);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.tab-indicator,
+.tesla-tab {
+  border-radius: 7px;
+}
+
+.professions-grid {
+  gap: 14px;
+  background-color: transparent;
+  border: none;
+}
+
+.profession-card {
+  border-radius: 14px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 250, 253, 0.72) 100%);
+  backdrop-filter: blur(18px) saturate(175%);
+  -webkit-backdrop-filter: blur(18px) saturate(175%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 10px 28px rgba(15, 23, 42, 0.07);
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 220ms var(--ease-out),
+    transform 180ms var(--ease-out);
+}
+
+.profession-card:active {
+  transform: scale(0.99);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .profession-card:hover {
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 249, 252, 0.88) 100%);
+    border-color: rgba(0, 110, 125, 0.28);
+    box-shadow:
+      inset 0 1px 0 #FFFFFF,
+      0 18px 40px rgba(15, 23, 42, 0.11);
+    transform: translateY(-2px);
+  }
+}
+
+/* VisionOS Liquid Glass Sticky Bottom Dock & Navbar */
+.site-header {
+  background: linear-gradient(180deg, rgba(16, 20, 30, 0.66) 0%, rgba(9, 10, 15, 0.52) 100%);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.site-header[data-theme="light"] {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(244, 245, 247, 0.74) 100%);
+  border-bottom-color: rgba(15, 23, 42, 0.10);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.tesla-sticky-dock {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(241, 245, 250, 0.82) 100%);
+  backdrop-filter: blur(24px) saturate(195%);
+  -webkit-backdrop-filter: blur(24px) saturate(195%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 16px 42px rgba(9, 10, 15, 0.28);
+}
+
+.field-input,
+.field-select,
+.segment-face {
+  background-color: rgba(9, 10, 15, 0.58);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 8px;
+}
+
+.lab-photo-slot {
+  border-radius: 10px;
+}
+
 /* Reduced Motion Respect (Emil Kowalski: gentler opacity transitions, zero movement) */
 @media (prefers-reduced-motion: reduce) {
   .status-pulse::after,
-  .scroll-runner {
+  .scroll-runner,
+  .hero-title .line-inner,
+  .btn-tesla-accent::after,
+  .btn-tesla-white::after,
+  .stats-section::before,
+  .labs-section::before,
+  .admissions-section::before {
     animation: none !important;
   }
 
@@ -2809,7 +3142,8 @@ html.lenis body {
   .tab-indicator,
   .lab-photo-slot > img,
   .btn-tesla,
-  .resource-card {
+  .resource-card,
+  .profession-card {
     transition-property: opacity, background-color, border-color, color !important;
     transition-duration: 180ms !important;
   }

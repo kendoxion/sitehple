@@ -1081,6 +1081,28 @@
     gridEl?.addEventListener('click', () => window.setTimeout(() => syncDock(isFormInView), 30));
   }
 
+  function initGlassSheen() {
+    if (prefersReduced || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+    const glassPanels = document.querySelectorAll(
+      '.admission-terms-panel, .lab-card, .resource-card, .form-panel'
+    );
+
+    glassPanels.forEach((panel) => {
+      panel.addEventListener(
+        'pointermove',
+        (e) => {
+          const rect = panel.getBoundingClientRect();
+          const x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 100;
+          const y = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 100;
+          panel.style.setProperty('--mx', `${x.toFixed(1)}%`);
+          panel.style.setProperty('--my', `${y.toFixed(1)}%`);
+        },
+        { passive: true }
+      );
+    });
+  }
+
   /* ------------------------------------------------------------------------
      9. BOOT SEQUENCE
      ------------------------------------------------------------------------ */
@@ -1108,4 +1130,5 @@
   initHeroCarousel();
   initMotionSprings();
   initStickyDock();
+  initGlassSheen();
 })();
