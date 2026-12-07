@@ -19,6 +19,7 @@
   let dpr = 1;
   let rafId = null;
   let isVisible = true;
+  let isPaused = false;
   let lastTime = 0;
   let elapsed = 0;
 
@@ -371,7 +372,7 @@
      Render Loop
      ------------------------------------------------------------------------ */
   function renderFrame(timestamp) {
-    if (!isVisible) {
+    if (!isVisible || isPaused) {
       rafId = null;
       return;
     }
@@ -409,13 +410,14 @@
     drawTracesAndNodes(parallaxY, pointer.x * width, pointer.y * height);
     drawOscilloscope(elapsed, parallaxY);
 
-    if (!prefersReduced) {
+    if (!prefersReduced && !isPaused) {
       rafId = window.requestAnimationFrame(renderFrame);
     }
   }
 
   function resize() {
-    const rect = canvas.parentElement.getBoundingClientRect();
+    const host = canvas.closest('.hero-section') || canvas.parentElement;
+    const rect = host.getBoundingClientRect();
     width = Math.max(320, Math.floor(rect.width));
     height = Math.max(480, Math.floor(rect.height));
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -426,8 +428,11 @@
 
     buildTopology();
 
-    if (prefersReduced) {
+    if (prefersReduced || isPaused) {
+      const wasPaused = isPaused;
+      isPaused = false;
       renderFrame(performance.now());
+      isPaused = wasPaused;
     }
   }
 
@@ -437,7 +442,7 @@
   let readoutThrottle = 0;
 
   window.addEventListener('pointermove', (e) => {
-    if (!isVisible) return;
+    if (!isVisible || isPaused) return;
     const rect = canvas.getBoundingClientRect();
     pointer.targetX = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(1, rect.width)));
     pointer.targetY = Math.max(0, Math.min(1, (e.clientY - rect.top) / Math.max(1, rect.height)));
@@ -468,15 +473,25 @@
     const observer = new IntersectionObserver(
       (entries) => {
         isVisible = entries[0].isIntersecting;
-        if (isVisible && !rafId && !prefersReduced) {
+        if (isVisible && !isPaused && !rafId && !prefersReduced) {
           lastTime = 0;
           rafId = window.requestAnimationFrame(renderFrame);
         }
       },
       { threshold: 0.02 }
     );
-    observer.observe(canvas.parentElement);
+    observer.observe(canvas.closest('.hero-section') || canvas.parentElement);
   }
+
+  window.KPLEHeroCanvas = {
+    setPaused(paused) {
+      isPaused = Boolean(paused);
+      if (!isPaused && isVisible && !rafId && !prefersReduced) {
+        lastTime = 0;
+        rafId = window.requestAnimationFrame(renderFrame);
+      }
+    },
+  };
 
   resize();
   if (!prefersReduced) {

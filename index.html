@@ -46,8 +46,7 @@
           aria-controls="mobile-drawer"
           aria-label="Відкрити меню навігації"
         >
-          <span class="menu-line"></span>
-          <span class="menu-line"></span>
+          <span class="menu-pill-label">Меню</span>
         </button>
       </div>
     </div>
@@ -84,10 +83,36 @@
   <main id="main-content">
 
     <!-- ===================================================================
-         SECTION 1: HERO SCREEN (min-height: 100vh)
+         SECTION 1: TESLA-STYLE FULL-BLEED HERO SHOWCASE CAROUSEL (100svh)
          =================================================================== -->
-    <section class="hero-section" id="hero" data-section-theme="dark">
-      <canvas id="pcb-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+    <section class="hero-section" id="hero" data-section-theme="dark" aria-roledescription="carousel" aria-label="Головна вітрина ХПЛЕ">
+      <!-- Slide Media Layer -->
+      <div class="hero-slides" id="hero-slides">
+        <div class="hero-slide is-active" data-slide-index="0">
+          <canvas id="pcb-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+        </div>
+        <div class="hero-slide" data-slide-index="1" aria-hidden="true">
+          <img
+            src="images/lab-01.webp"
+            alt="Лабораторія мікроелектроніки ХПЛЕ — осцилограф та вимірювальний стенд"
+            class="hero-slide-img"
+            width="1200"
+            height="800"
+            decoding="async"
+          >
+        </div>
+        <div class="hero-slide" data-slide-index="2" aria-hidden="true">
+          <img
+            src="images/lab-02.webp"
+            alt="Центр автодіагностики ХПЛЕ — комп'ютерна діагностика автомобіля"
+            class="hero-slide-img"
+            width="1200"
+            height="800"
+            decoding="async"
+          >
+        </div>
+      </div>
+
       <div class="hero-vignette" aria-hidden="true"></div>
 
       <!-- Peripheral Telemetry Coordinates -->
@@ -103,40 +128,58 @@
       </div>
 
       <div class="hero-container">
-        <div class="hero-content">
-          <p class="hero-telemetry reveal-clip" data-hero-reveal>
+        <div class="hero-content" id="hero-copy-stage">
+          <p class="hero-telemetry reveal-clip" id="hero-telemetry-text" data-hero-reveal>
             [ ДЕРЖАВНИЙ НАВЧАЛЬНИЙ ЗАКЛАД • ЗАСНОВАНО 1975 ]
           </p>
 
-          <h1 class="hero-title" data-hero-title>
+          <h1 class="hero-title" id="hero-title" data-hero-title>
             <span class="line-wrap"><span class="line-inner">Хмельницький</span></span>
             <span class="line-wrap"><span class="line-inner">професійний ліцей</span></span>
             <span class="line-wrap"><span class="line-inner">електроніки</span></span>
           </h1>
 
-          <p class="hero-subtitle" data-hero-reveal>
+          <p class="hero-subtitle" id="hero-subtitle" data-hero-reveal>
             Мікроелектроніка. Автодіагностика. Комп'ютерні системи.
             Опануй реальні інженерні технології.
           </p>
 
-          <div class="hero-actions" data-hero-reveal>
-            <a href="#professions" class="btn-tesla btn-tesla-primary" data-scroll-target="#professions">
+          <div class="hero-actions hero-actions-paired" data-hero-reveal>
+            <a href="#professions" class="btn-tesla btn-tesla-accent" data-scroll-target="#professions">
               <span>Обрати професію</span>
             </a>
-            <a href="#admissions" class="btn-tesla btn-tesla-ghost" data-scroll-target="#admissions">
+            <a href="#admissions" class="btn-tesla btn-tesla-white" data-scroll-target="#admissions">
               <span>Приймальна комісія</span>
             </a>
           </div>
         </div>
       </div>
 
-      <!-- Bottom Scroll Indicator -->
-      <a href="#telemetry" class="scroll-indicator" aria-label="Прокрутити вниз до статистики" data-scroll-target="#telemetry">
-        <span class="scroll-label">SCROLL TO EXPLORE</span>
-        <span class="scroll-track" aria-hidden="true">
-          <span class="scroll-runner"></span>
-        </span>
-      </a>
+      <!-- Tesla Bottom Showcase Controls: Pause/Play + Pagination Dots + Scroll Cue -->
+      <div class="hero-bottom-bar">
+        <button
+          type="button"
+          class="hero-pause-btn"
+          id="hero-pause-btn"
+          aria-pressed="false"
+          aria-label="Призупинити анімацію вітрини"
+        >
+          <i data-lucide="pause" aria-hidden="true"></i>
+        </button>
+
+        <div class="hero-dots" role="tablist" aria-label="Слайди головної вітрини">
+          <button type="button" class="hero-dot is-active" role="tab" aria-selected="true" aria-label="Слайд 1: Топологія ХПЛЕ" data-slide-to="0"></button>
+          <button type="button" class="hero-dot" role="tab" aria-selected="false" aria-label="Слайд 2: Лабораторія мікроелектроніки" data-slide-to="1"></button>
+          <button type="button" class="hero-dot" role="tab" aria-selected="false" aria-label="Слайд 3: Центр автодіагностики" data-slide-to="2"></button>
+        </div>
+
+        <a href="#telemetry" class="scroll-indicator" aria-label="Прокрутити вниз до статистики" data-scroll-target="#telemetry">
+          <span class="scroll-label">SCROLL TO EXPLORE</span>
+          <span class="scroll-track" aria-hidden="true">
+            <span class="scroll-runner"></span>
+          </span>
+        </a>
+      </div>
     </section>
 
     <!-- ===================================================================
@@ -906,6 +949,17 @@
     </div>
   </footer>
 
+  <!-- Tesla-Style Sticky Bottom Action Dock -->
+  <div class="tesla-sticky-dock" id="tesla-sticky-dock" role="region" aria-label="Швидкі дії вступника">
+    <a href="#contacts" class="dock-icon-btn" aria-label="Контакти приймальної комісії" data-scroll-target="#contacts">
+      <i data-lucide="message-square" aria-hidden="true"></i>
+    </a>
+    <a href="#application-form" class="dock-main-btn" data-scroll-target="#application-form">
+      <i data-lucide="cpu" aria-hidden="true"></i>
+      <span>Подати онлайн-заявку на вступ</span>
+    </a>
+  </div>
+
   <!-- Live Technical Toast Notification -->
   <div class="tech-toast" id="tech-toast" role="status" aria-live="polite" aria-hidden="true">
     <span class="toast-dot" aria-hidden="true"></span>
@@ -919,6 +973,7 @@
   </div>
 
   <!-- Reliable CDN Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/motion@11.15.0/dist/motion.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>

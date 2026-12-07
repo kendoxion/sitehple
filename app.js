@@ -256,19 +256,33 @@
 
     refreshIcons();
 
-    if (animate && window.gsap && !prefersReduced) {
-      window.gsap.fromTo(
-        gridEl.querySelectorAll('.profession-card'),
-        { opacity: 0, y: 8 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.26,
-          stagger: 0.032,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-        }
-      );
+    if (animate && !prefersReduced) {
+      const cards = gridEl.querySelectorAll('.profession-card');
+      if (window.Motion && typeof window.Motion.animate === 'function') {
+        window.Motion.animate(
+          cards,
+          { opacity: [0, 1], transform: ['translateY(10px) scale(0.985)', 'translateY(0px) scale(1)'] },
+          {
+            delay: window.Motion.stagger(0.03),
+            type: 'spring',
+            stiffness: 420,
+            damping: 32,
+          }
+        );
+      } else if (window.gsap) {
+        window.gsap.fromTo(
+          cards,
+          { opacity: 0, y: 8 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.26,
+            stagger: 0.032,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          }
+        );
+      }
     }
 
     // Recalculate ScrollTrigger offsets because section 3 height changes when filtered
@@ -861,7 +875,214 @@
   }
 
   /* ------------------------------------------------------------------------
-     8. BOOT SEQUENCE
+     8. TESLA HERO SHOWCASE CAROUSEL + MOTION SPRING CHOREOGRAPHY
+     ------------------------------------------------------------------------ */
+  function initHeroCarousel() {
+    const slides = Array.from(document.querySelectorAll('#hero-slides .hero-slide'));
+    const dots = Array.from(document.querySelectorAll('.hero-dot'));
+    const pauseBtn = document.getElementById('hero-pause-btn');
+    const copyStage = document.getElementById('hero-copy-stage');
+    const telemetryEl = document.getElementById('hero-telemetry-text');
+    const titleEl = document.getElementById('hero-title');
+    const subtitleEl = document.getElementById('hero-subtitle');
+    const heroSection = document.getElementById('hero');
+
+    if (!slides.length || !dots.length) return;
+
+    const SLIDE_COPY = [
+      {
+        telemetry: '[ ДЕРЖАВНИЙ НАВЧАЛЬНИЙ ЗАКЛАД • ЗАСНОВАНО 1975 ]',
+        lines: ['Хмельницький', 'професійний ліцей', 'електроніки'],
+        subtitle: 'Мікроелектроніка. Автодіагностика. Комп\'ютерні системи. Опануй реальні інженерні технології.',
+      },
+      {
+        telemetry: '[ 01 // ЛАБОРАТОРІЯ МІКРОЕЛЕКТРОНІКИ ]',
+        lines: ['Цифрові стенди', 'та реальна', 'схемотехніка'],
+        subtitle: 'Осцилографи, SMD/BGA паяльні станції та компонентна діагностика сучасної електроніки.',
+      },
+      {
+        telemetry: '[ 02 // ЦЕНТР АВТОДІАГНОСТИКИ ]',
+        lines: ['Бортова', 'електроніка та', 'CAN-шини'],
+        subtitle: 'Комп\'ютерна діагностика ЕБУ, датчики двигуна та сучасна автоелектрика на реальних автомобілях.',
+      },
+    ];
+
+    let currentIdx = 0;
+    let isPaused = prefersReduced;
+    let autoTimer = null;
+
+    function renderCopy(idx) {
+      const data = SLIDE_COPY[idx];
+      if (!data) return;
+      if (telemetryEl) telemetryEl.textContent = data.telemetry;
+      if (titleEl) {
+        titleEl.innerHTML = data.lines
+          .map((line) => `<span class="line-wrap"><span class="line-inner">${line}</span></span>`)
+          .join('');
+      }
+      if (subtitleEl) subtitleEl.textContent = data.subtitle;
+
+      if (!prefersReduced && copyStage && window.Motion && typeof window.Motion.animate === 'function') {
+        window.Motion.animate(
+          copyStage,
+          { opacity: [0.35, 1], transform: ['translateY(12px)', 'translateY(0px)'] },
+          { type: 'spring', stiffness: 320, damping: 30 }
+        );
+      }
+    }
+
+    function goToSlide(nextIdx) {
+      const targetIdx = (nextIdx + slides.length) % slides.length;
+      if (targetIdx === currentIdx) return;
+
+      const prevSlide = slides[currentIdx];
+      const nextSlide = slides[targetIdx];
+
+      prevSlide.classList.remove('is-active');
+      prevSlide.setAttribute('aria-hidden', 'true');
+      nextSlide.classList.add('is-active');
+      nextSlide.setAttribute('aria-hidden', 'false');
+
+      if (!prefersReduced && window.Motion && typeof window.Motion.animate === 'function') {
+        window.Motion.animate(
+          nextSlide,
+          { opacity: [0, 1], transform: ['scale(1.04)', 'scale(1)'] },
+          { duration: 0.65, easing: [0.23, 1, 0.32, 1] }
+        );
+      }
+
+      dots.forEach((dot, i) => {
+        const active = i === targetIdx;
+        dot.classList.toggle('is-active', active);
+        dot.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      currentIdx = targetIdx;
+      renderCopy(targetIdx);
+      resetTimer();
+    }
+
+    function resetTimer() {
+      window.clearInterval(autoTimer);
+      if (!isPaused && !prefersReduced) {
+        autoTimer = window.setInterval(() => goToSlide(currentIdx + 1), 6500);
+      }
+    }
+
+    function updatePauseUI() {
+      if (!pauseBtn) return;
+      pauseBtn.setAttribute('aria-pressed', isPaused ? 'true' : 'false');
+      pauseBtn.setAttribute(
+        'aria-label',
+        isPaused ? 'Відновити анімацію вітрини' : 'Призупинити анімацію вітрини'
+      );
+      pauseBtn.innerHTML = isPaused
+        ? '<i data-lucide="play" aria-hidden="true"></i>'
+        : '<i data-lucide="pause" aria-hidden="true"></i>';
+      refreshIcons();
+    }
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const idx = Number(dot.dataset.slideTo || 0);
+        goToSlide(idx);
+      });
+    });
+
+    pauseBtn?.addEventListener('click', () => {
+      isPaused = !isPaused;
+      updatePauseUI();
+      if (window.KPLEHeroCanvas && typeof window.KPLEHeroCanvas.setPaused === 'function') {
+        window.KPLEHeroCanvas.setPaused(isPaused);
+      }
+      resetTimer();
+    });
+
+    // Touch swipe support on mobile Hero showcase
+    let touchStartX = 0;
+    heroSection?.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0]?.clientX || 0;
+    }, { passive: true });
+
+    heroSection?.addEventListener('touchend', (e) => {
+      const endX = e.changedTouches[0]?.clientX || 0;
+      const delta = endX - touchStartX;
+      if (Math.abs(delta) > 48) {
+        goToSlide(delta < 0 ? currentIdx + 1 : currentIdx - 1);
+      }
+    }, { passive: true });
+
+    updatePauseUI();
+    resetTimer();
+  }
+
+  function initMotionSprings() {
+    if (prefersReduced || !window.Motion || typeof window.Motion.inView !== 'function') return;
+
+    const { animate, inView, stagger } = window.Motion;
+
+    const springGroups = [
+      { container: '.stats-hud-grid', items: '.stat-block', staggerSec: 0.06 },
+      { container: '.terms-grid', items: '.term-cell', staggerSec: 0.05 },
+      { container: '.community-grid', items: '.resource-card', staggerSec: 0.07 },
+    ];
+
+    springGroups.forEach(({ container, items, staggerSec }) => {
+      const root = document.querySelector(container);
+      if (!root) return;
+
+      inView(
+        root,
+        () => {
+          const targets = root.querySelectorAll(items);
+          if (!targets.length) return;
+          animate(
+            targets,
+            { opacity: [0.01, 1], transform: ['translateY(16px)', 'translateY(0px)'] },
+            {
+              delay: stagger(staggerSec),
+              type: 'spring',
+              stiffness: 320,
+              damping: 28,
+            }
+          );
+        },
+        { amount: 0.2 }
+      );
+    });
+  }
+
+  function initStickyDock() {
+    const dock = document.getElementById('tesla-sticky-dock');
+    const formSection = document.getElementById('application-form');
+    if (!dock || !formSection || !('IntersectionObserver' in window)) return;
+
+    const syncDock = (formVisible) => {
+      const drawerOpen =
+        dossierDrawer?.classList.contains('is-open') ||
+        mobileDrawer?.classList.contains('is-open');
+      dock.classList.toggle('is-hidden', formVisible || Boolean(drawerOpen));
+    };
+
+    let isFormInView = false;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isFormInView = entries[0].isIntersecting;
+        syncDock(isFormInView);
+      },
+      { threshold: 0.15 }
+    );
+    observer.observe(formSection);
+
+    // Keep dock out of the way whenever dossier or mobile drawer toggles
+    [dossierCloseBtn, dossierBackdrop, mobileToggle].forEach((el) => {
+      el?.addEventListener('click', () => window.setTimeout(() => syncDock(isFormInView), 30));
+    });
+    gridEl?.addEventListener('click', () => window.setTimeout(() => syncDock(isFormInView), 30));
+  }
+
+  /* ------------------------------------------------------------------------
+     9. BOOT SEQUENCE
      ------------------------------------------------------------------------ */
   updateTabCounts();
   renderProfessions('all', false);
@@ -884,4 +1105,7 @@
   });
 
   initMotionSystem();
+  initHeroCarousel();
+  initMotionSprings();
+  initStickyDock();
 })();
