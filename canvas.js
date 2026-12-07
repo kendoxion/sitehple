@@ -414,12 +414,14 @@
     }
   }
 
+  let isSlideActive = true;
+
   function resize() {
     const host = canvas.closest('.hero-section') || canvas.parentElement;
     const rect = host.getBoundingClientRect();
     width = Math.max(320, Math.floor(rect.width));
     height = Math.max(480, Math.floor(rect.height));
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, width < 768 ? 1.5 : 2);
 
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(height * dpr);
@@ -427,11 +429,18 @@
 
     buildTopology();
 
-    if (prefersReduced || isPaused) {
+    if (prefersReduced || isPaused || !isSlideActive) {
       const wasPaused = isPaused;
       isPaused = false;
       renderFrame(performance.now());
       isPaused = wasPaused;
+    }
+  }
+
+  function tryResume() {
+    if (isVisible && isSlideActive && !isPaused && !document.hidden && !rafId && !prefersReduced) {
+      lastTime = 0;
+      rafId = window.requestAnimationFrame(renderFrame);
     }
   }
 
@@ -441,7 +450,7 @@
   let readoutThrottle = 0;
 
   window.addEventListener('pointermove', (e) => {
-    if (!isVisible || isPaused) return;
+    if (!isVisible || isPaused || !isSlideActive) return;
     const rect = canvas.getBoundingClientRect();
     pointer.targetX = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(1, rect.width)));
     pointer.targetY = Math.max(0, Math.min(1, (e.clientY - rect.top) / Math.max(1, rect.height)));
@@ -462,19 +471,30 @@
     pointer.targetY = 0.5;
   }, { passive: true });
 
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && rafId) {
+      window.cancelAnimationFrame(rafId);
+      rafId = null;
+    } else {
+      tryResume();
+    }
+  });
+
   let resizeTimer = null;
   window.addEventListener('resize', () => {
     window.clearTimeout(resizeTimer);
-    resizeTimer = window.setTimeout(resize, 140);
+    resizeTimer = window.setTimeout(resize, 160);
   });
 
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
       (entries) => {
         isVisible = entries[0].isIntersecting;
-        if (isVisible && !isPaused && !rafId && !prefersReduced) {
-          lastTime = 0;
-          rafId = window.requestAnimationFrame(renderFrame);
+        if (!isVisible && rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        } else {
+          tryResume();
         }
       },
       { threshold: 0.02 }
@@ -485,9 +505,20 @@
   window.KPLEHeroCanvas = {
     setPaused(paused) {
       isPaused = Boolean(paused);
-      if (!isPaused && isVisible && !rafId && !prefersReduced) {
-        lastTime = 0;
-        rafId = window.requestAnimationFrame(renderFrame);
+      if (isPaused && rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      } else {
+        tryResume();
+      }
+    },
+    setSlideActive(active) {
+      isSlideActive = Boolean(active);
+      if (!isSlideActive && rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      } else {
+        tryResume();
       }
     },
   };

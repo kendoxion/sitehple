@@ -20,9 +20,57 @@
   <!-- FIXED MECHANICAL SCROLL-DRIVEN GEAR TRAIN BACKDROP -->
   <canvas id="mechanical-gears-canvas" class="mechanical-gears-canvas" aria-hidden="true"></canvas>
 
+  <!-- NEW YEAR SIDE DECORATIONS (LEFT & RIGHT SPRUCE + ORNAMENTS) -->
+  <div class="festive-side-decor festive-left" aria-hidden="true">
+    <svg viewBox="0 0 110 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Evergreen Pine Branch -->
+      <path d="M0 0 C32 14, 58 26, 86 18 C64 40, 42 54, 18 64 C44 68, 66 80, 74 96 C46 96, 26 106, 0 122 Z" fill="#104936" fill-opacity="0.88"/>
+      <path d="M0 10 C28 24, 50 32, 72 26 C52 44, 34 56, 12 66 C34 72, 52 80, 60 92 C36 92, 18 100, 0 114 Z" fill="#1A6E50" fill-opacity="0.72"/>
+      <!-- Hanging Strings -->
+      <line x1="34" y1="62" x2="34" y2="176" stroke="rgba(255,209,102,0.45)" stroke-width="1"/>
+      <line x1="68" y1="36" x2="68" y2="128" stroke="rgba(0,229,255,0.45)" stroke-width="1"/>
+      <line x1="20" y1="102" x2="20" y2="254" stroke="rgba(255,90,31,0.42)" stroke-width="1"/>
+      <!-- Glass Bauble 1 (Cyan) -->
+      <rect x="64" y="124" width="8" height="5" rx="1" fill="#FFD166"/>
+      <circle cx="68" cy="142" r="14" fill="rgba(0,229,255,0.22)" stroke="#00E5FF" stroke-width="1.2"/>
+      <path d="M62 136 A8 8 0 0 1 70 132" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
+      <!-- Glass Bauble 2 (Gold) -->
+      <rect x="30" y="172" width="8" height="5" rx="1" fill="#F8FAFC"/>
+      <circle cx="34" cy="193" r="17" fill="rgba(255,209,102,0.24)" stroke="#FFD166" stroke-width="1.2"/>
+      <path d="M26 186 A10 10 0 0 1 36 181" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.85"/>
+      <!-- Glass Bauble 3 (Copper Red) -->
+      <rect x="16" y="250" width="8" height="5" rx="1" fill="#FFD166"/>
+      <circle cx="20" cy="267" r="13" fill="rgba(255,90,31,0.26)" stroke="#FF5A1F" stroke-width="1.2"/>
+      <path d="M14 261 A7 7 0 0 1 22 258" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" opacity="0.75"/>
+    </svg>
+  </div>
+
+  <div class="festive-side-decor festive-right" aria-hidden="true">
+    <svg viewBox="0 0 110 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Mirrored Evergreen Pine Branch -->
+      <path d="M110 0 C78 14, 52 26, 24 18 C46 40, 68 54, 92 64 C66 68, 44 80, 36 96 C64 96, 84 106, 110 122 Z" fill="#104936" fill-opacity="0.88"/>
+      <path d="M110 10 C82 24, 60 32, 38 26 C58 44, 76 56, 98 66 C76 72, 58 80, 50 92 C74 92, 92 100, 110 114 Z" fill="#1A6E50" fill-opacity="0.72"/>
+      <!-- Hanging Strings -->
+      <line x1="76" y1="62" x2="76" y2="176" stroke="rgba(255,90,31,0.45)" stroke-width="1"/>
+      <line x1="42" y1="36" x2="42" y2="128" stroke="rgba(255,209,102,0.45)" stroke-width="1"/>
+      <line x1="90" y1="102" x2="90" y2="254" stroke="rgba(0,229,255,0.42)" stroke-width="1"/>
+      <!-- Glass Bauble 1 (Gold) -->
+      <rect x="38" y="124" width="8" height="5" rx="1" fill="#F8FAFC"/>
+      <circle cx="42" cy="142" r="14" fill="rgba(255,209,102,0.22)" stroke="#FFD166" stroke-width="1.2"/>
+      <path d="M36 136 A8 8 0 0 1 44 132" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
+      <!-- Glass Bauble 2 (Copper Red) -->
+      <rect x="72" y="172" width="8" height="5" rx="1" fill="#FFD166"/>
+      <circle cx="76" cy="193" r="17" fill="rgba(255,90,31,0.24)" stroke="#FF5A1F" stroke-width="1.2"/>
+      <path d="M68 186 A10 10 0 0 1 78 181" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.85"/>
+      <!-- Glass Bauble 3 (Cyan) -->
+      <rect x="86" y="250" width="8" height="5" rx="1" fill="#FFD166"/>
+      <circle cx="90" cy="267" r="13" fill="rgba(0,229,255,0.24)" stroke="#00E5FF" stroke-width="1.2"/>
+      <path d="M84 261 A7 7 0 0 1 92 258" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" opacity="0.75"/>
+    </svg>
+  </div>
+
   <!-- FIXED GLASSMORPHISM NAVBAR -->
   <header class="site-header" id="site-header" data-theme="dark">
-    <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
     <div class="header-inner">
       <a href="#hero" class="brand-mark" aria-label="ХПЛЕ — На початок сторінки">
         <span class="status-pulse" aria-hidden="true"></span>
@@ -57,6 +105,29 @@
           <span class="menu-pill-label">Меню</span>
         </button>
       </div>
+    </div>
+
+    <!-- Sequential Scroll Garland Progress Bar (Bulbs light 1 -> 18 on scroll) -->
+    <div class="garland-progress" id="garland-progress" aria-hidden="true">
+      <span class="garland-wire"></span>
+      <span class="garland-bulb bulb-gold is-lit is-lead"></span>
+      <span class="garland-bulb bulb-cyan"></span>
+      <span class="garland-bulb bulb-red"></span>
+      <span class="garland-bulb bulb-emerald"></span>
+      <span class="garland-bulb bulb-gold"></span>
+      <span class="garland-bulb bulb-cyan"></span>
+      <span class="garland-bulb bulb-red"></span>
+      <span class="garland-bulb bulb-emerald"></span>
+      <span class="garland-bulb bulb-gold"></span>
+      <span class="garland-bulb bulb-cyan"></span>
+      <span class="garland-bulb bulb-red"></span>
+      <span class="garland-bulb bulb-emerald"></span>
+      <span class="garland-bulb bulb-gold"></span>
+      <span class="garland-bulb bulb-cyan"></span>
+      <span class="garland-bulb bulb-red"></span>
+      <span class="garland-bulb bulb-emerald"></span>
+      <span class="garland-bulb bulb-gold"></span>
+      <span class="garland-bulb bulb-cyan"></span>
     </div>
 
     <!-- Mobile Navigation Drawer -->
@@ -925,6 +996,237 @@
             </div>
           </div>
 
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 6: NEW YEAR FINALE — 2D SANTA CLAUS, TREE & GIFTS
+         =================================================================== -->
+    <section class="newyear-finale-section" id="new-year-finale" data-section-theme="dark" aria-label="Новорічне вітання ХПЛЕ">
+      <div class="container">
+        <div class="newyear-stage">
+          <div class="newyear-copy">
+            <h2 class="section-heading-dark newyear-heading">З Новим роком та різдвяними святами</h2>
+            <p class="newyear-desc">
+              Колектив Хмельницького професійного ліцею електроніки бажає стабільної напруги, чистих сигналів, сміливих інженерних ідей та нових професійних вершин у прийдешньому році.
+            </p>
+            <div class="newyear-meta-chips">
+              <span class="lab-chip">ХПЛЕ // 1975</span>
+              <span class="lab-chip">ВСТУПНА КАМПАНІЯ</span>
+              <span class="lab-chip">БЕЗОПЛАТНЕ НАВЧАННЯ</span>
+            </div>
+          </div>
+
+          <!-- Bespoke 2D Vector Editorial Illustration: Santa Claus (Дід Мороз) + Christmas Tree (Ялинка) + Gifts (Подарунки) -->
+          <div class="newyear-art-frame">
+            <svg viewBox="0 0 680 390" fill="none" xmlns="http://www.w3.org/2000/svg" class="newyear-svg" role="img" aria-label="2D ілюстрація: Дід Мороз, новорічна ялинка з гірляндою та подарунки на снігу">
+              <defs>
+                <radialGradient id="ny-night-glow" cx="56%" cy="46%" r="55%">
+                  <stop offset="0%" stop-color="#173247" stop-opacity="0.72"/>
+                  <stop offset="58%" stop-color="#0D1420" stop-opacity="0.88"/>
+                  <stop offset="100%" stop-color="#090A0F" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="ny-snow" x1="0" y1="315" x2="0" y2="390" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#E6F0FA"/>
+                  <stop offset="55%" stop-color="#C8DAEC"/>
+                  <stop offset="100%" stop-color="#9EB7D1"/>
+                </linearGradient>
+                <linearGradient id="ny-tree-dark" x1="420" y1="50" x2="420" y2="320" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#1F8A62"/>
+                  <stop offset="100%" stop-color="#0E4A35"/>
+                </linearGradient>
+                <linearGradient id="ny-tree-light" x1="360" y1="55" x2="465" y2="315" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#2BB680"/>
+                  <stop offset="100%" stop-color="#136849"/>
+                </linearGradient>
+                <linearGradient id="ny-santa-coat" x1="185" y1="185" x2="270" y2="320" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#EA4435"/>
+                  <stop offset="100%" stop-color="#B01F18"/>
+                </linearGradient>
+                <linearGradient id="ny-star-gold" x1="420" y1="22" x2="420" y2="66" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFF5C0"/>
+                  <stop offset="100%" stop-color="#FFB703"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Ambient Night Sky Halo -->
+              <rect width="680" height="390" fill="url(#ny-night-glow)"/>
+
+              <!-- Crisp 2D Snowflakes & Stars -->
+              <g class="ny-snow-layer" fill="#FFFFFF">
+                <circle cx="62" cy="54" r="2.2" opacity="0.72"/>
+                <circle cx="138" cy="96" r="1.6" opacity="0.55"/>
+                <circle cx="294" cy="48" r="2.5" opacity="0.8"/>
+                <circle cx="332" cy="112" r="1.5" opacity="0.5"/>
+                <circle cx="546" cy="58" r="2.4" opacity="0.78"/>
+                <circle cx="614" cy="108" r="1.8" opacity="0.62"/>
+                <circle cx="584" cy="186" r="2.1" opacity="0.65"/>
+                <circle cx="96" cy="176" r="1.8" opacity="0.52"/>
+                <circle cx="634" cy="242" r="2.2" opacity="0.58"/>
+                <circle cx="48" cy="246" r="1.6" opacity="0.48"/>
+                <!-- Delicate 6-ray Snowflake Crystals -->
+                <g stroke="#BFEFFF" stroke-width="1.2" opacity="0.7">
+                  <path d="M112 42 L112 58 M104 50 L120 50 M106.5 44.5 L117.5 55.5 M117.5 44.5 L106.5 55.5"/>
+                  <path d="M598 44 L598 62 M589 53 L607 53 M592 47 L604 59 M604 47 L592 59"/>
+                </g>
+              </g>
+
+              <!-- Snowy Hills Ground -->
+              <path d="M0 338 Q160 302 340 326 T680 322 L680 390 L0 390 Z" fill="#BBD0E6" opacity="0.45"/>
+              <path d="M0 348 Q210 318 420 336 T680 344 L680 390 L0 390 Z" fill="url(#ny-snow)"/>
+
+              <!-- Ground Contact Shadows -->
+              <ellipse cx="424" cy="346" rx="124" ry="13" fill="#090A0F" opacity="0.22"/>
+              <ellipse cx="226" cy="344" rx="64" ry="11" fill="#090A0F" opacity="0.24"/>
+
+              <!-- ==================== 2D NEW YEAR PINE TREE (ЯЛИНКА) ==================== -->
+              <g id="ny-pine-tree">
+                <!-- Trunk -->
+                <rect x="406" y="302" width="36" height="44" rx="4" fill="#5C3A21"/>
+                <rect x="424" y="302" width="18" height="44" rx="2" fill="#462B18"/>
+
+                <!-- Tier 4 (Bottom Wide Boughs) -->
+                <path d="M424 196 L306 312 Q424 328 542 312 Z" fill="url(#ny-tree-dark)"/>
+                <path d="M424 196 L306 312 Q368 320 424 318 Z" fill="url(#ny-tree-light)"/>
+                <!-- Snow Rim Tier 4 -->
+                <path d="M312 308 Q334 316 356 309 Q378 318 402 312 Q424 320 448 312 Q472 318 496 310 Q518 316 536 308" stroke="#EAF4FF" stroke-width="4" stroke-linecap="round" opacity="0.82"/>
+
+                <!-- Tier 3 -->
+                <path d="M424 146 L326 254 Q424 270 522 254 Z" fill="url(#ny-tree-dark)"/>
+                <path d="M424 146 L326 254 Q376 262 424 260 Z" fill="url(#ny-tree-light)"/>
+                <path d="M332 250 Q356 258 380 251 Q402 259 424 253 Q448 260 472 251 Q496 258 516 250" stroke="#EAF4FF" stroke-width="3.6" stroke-linecap="round" opacity="0.82"/>
+
+                <!-- Tier 2 -->
+                <path d="M424 98 L348 196 Q424 210 500 196 Z" fill="url(#ny-tree-dark)"/>
+                <path d="M424 98 L348 196 Q386 203 424 202 Z" fill="url(#ny-tree-light)"/>
+                <path d="M354 192 Q378 199 402 193 Q424 200 448 193 Q472 199 494 192" stroke="#EAF4FF" stroke-width="3.2" stroke-linecap="round" opacity="0.84"/>
+
+                <!-- Tier 1 (Crown) -->
+                <path d="M424 54 L374 138 Q424 148 474 138 Z" fill="url(#ny-tree-dark)"/>
+                <path d="M424 54 L374 138 Q399 143 424 143 Z" fill="url(#ny-tree-light)"/>
+
+                <!-- Draped Golden Garland Ribbons -->
+                <path d="M385 118 Q424 138 463 114" stroke="#FFD166" stroke-width="2.2" stroke-dasharray="4 4" stroke-linecap="round" opacity="0.85"/>
+                <path d="M360 174 Q424 202 488 168" stroke="#00E5FF" stroke-width="2.2" stroke-dasharray="5 5" stroke-linecap="round" opacity="0.85"/>
+                <path d="M338 232 Q424 266 510 226" stroke="#FFD166" stroke-width="2.4" stroke-dasharray="4 4" stroke-linecap="round" opacity="0.85"/>
+                <path d="M320 288 Q424 322 528 282" stroke="#FF5A1F" stroke-width="2.4" stroke-dasharray="5 5" stroke-linecap="round" opacity="0.85"/>
+
+                <!-- Twinkling Tree Ornaments -->
+                <g class="ny-tree-lights">
+                  <circle class="tree-bulb tb-1" cx="408" cy="108" r="6" fill="#FFD166"/>
+                  <circle class="tree-bulb tb-2" cx="442" cy="122" r="5.5" fill="#00E5FF"/>
+                  <circle class="tree-bulb tb-3" cx="386" cy="166" r="6.5" fill="#FF5A1F"/>
+                  <circle class="tree-bulb tb-1" cx="426" cy="176" r="6" fill="#FFD166"/>
+                  <circle class="tree-bulb tb-2" cx="464" cy="164" r="6" fill="#00E5FF"/>
+                  <circle class="tree-bulb tb-3" cx="366" cy="224" r="7" fill="#00E5FF"/>
+                  <circle class="tree-bulb tb-1" cx="408" cy="236" r="7" fill="#FF5A1F"/>
+                  <circle class="tree-bulb tb-2" cx="452" cy="228" r="6.5" fill="#FFD166"/>
+                  <circle class="tree-bulb tb-3" cx="486" cy="240" r="6" fill="#34D399"/>
+                  <circle class="tree-bulb tb-1" cx="350" cy="286" r="7.5" fill="#FFD166"/>
+                  <circle class="tree-bulb tb-2" cx="394" cy="296" r="7" fill="#00E5FF"/>
+                  <circle class="tree-bulb tb-3" cx="442" cy="294" r="7.5" fill="#FF5A1F"/>
+                  <circle class="tree-bulb tb-1" cx="490" cy="284" r="7" fill="#FFD166"/>
+                </g>
+
+                <!-- Apex 5-Point Golden Star -->
+                <path class="ny-star" d="M424 20 L430.5 34.5 L446.5 36.2 L434.5 46.8 L437.8 62.5 L424 54.4 L410.2 62.5 L413.5 46.8 L401.5 36.2 L417.5 34.5 Z" fill="url(#ny-star-gold)" stroke="#FFF8D6" stroke-width="1"/>
+              </g>
+
+              <!-- ==================== 2D SANTA CLAUS (ДІД МОРОЗ) ==================== -->
+              <g id="ny-santa-claus">
+                <!-- Boots -->
+                <rect x="192" y="314" width="26" height="24" rx="6" fill="#1C2230"/>
+                <rect x="184" y="328" width="34" height="12" rx="6" fill="#11151E"/>
+                <rect x="234" y="314" width="26" height="24" rx="6" fill="#1C2230"/>
+                <rect x="234" y="328" width="34" height="12" rx="6" fill="#11151E"/>
+
+                <!-- Red Winter Coat Body -->
+                <path d="M180 218 C176 264, 166 296, 168 318 L284 318 C286 296, 276 264, 272 218 Z" fill="url(#ny-santa-coat)"/>
+                <!-- White Center Fur Placket & Bottom Fur Trim -->
+                <rect x="218" y="216" width="16" height="102" rx="5" fill="#F8FAFC"/>
+                <rect x="163" y="308" width="126" height="16" rx="8" fill="#F8FAFC"/>
+
+                <!-- Belt & Golden Buckle -->
+                <rect x="174" y="266" width="104" height="13" rx="3" fill="#151923"/>
+                <rect x="214" y="263" width="24" height="19" rx="3" fill="none" stroke="#FFD166" stroke-width="3.5"/>
+
+                <!-- Left Arm (Waving Cheerfully) -->
+                <path d="M184 226 C158 214, 142 198, 138 178" stroke="#D93226" stroke-width="22" stroke-linecap="round"/>
+                <circle cx="137" cy="176" r="12" fill="#F8FAFC"/>
+                <circle cx="134" cy="166" r="11" fill="#1B2232"/>
+
+                <!-- Right Arm Holding Glowing Gift -->
+                <path d="M268 228 C288 238, 298 252, 296 264" stroke="#C8281E" stroke-width="22" stroke-linecap="round"/>
+                <circle cx="295" cy="264" r="11" fill="#F8FAFC"/>
+                <circle cx="302" cy="266" r="10" fill="#1B2232"/>
+
+                <!-- Small Cyan Gift Box Held by Santa -->
+                <rect x="284" y="232" width="36" height="34" rx="4" fill="#00E5FF"/>
+                <rect x="299" y="232" width="6" height="34" fill="#FFD166"/>
+                <rect x="284" y="246" width="36" height="6" fill="#FFD166"/>
+                <path d="M302 232 C296 222, 288 226, 294 232 M302 232 C308 222, 316 226, 310 232" stroke="#FFD166" stroke-width="2.4" fill="none"/>
+
+                <!-- Head & Warm Face -->
+                <circle cx="226" cy="172" r="30" fill="#FFD4B8"/>
+                <!-- Rosy Cheeks -->
+                <circle cx="209" cy="178" r="5.5" fill="#FF8577" opacity="0.65"/>
+                <circle cx="243" cy="178" r="5.5" fill="#FF8577" opacity="0.65"/>
+                <!-- Eyes & Eyebrows -->
+                <circle cx="215" cy="167" r="3" fill="#141824"/>
+                <circle cx="237" cy="167" r="3" fill="#141824"/>
+                <circle cx="216" cy="166" r="1" fill="#FFFFFF"/>
+                <circle cx="238" cy="166" r="1" fill="#FFFFFF"/>
+                <path d="M208 159 Q215 155 221 159" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round"/>
+                <path d="M231 159 Q237 155 244 159" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round"/>
+                <!-- Nose -->
+                <circle cx="226" cy="174" r="4.5" fill="#F29E8E"/>
+
+                <!-- Fluffy Layered White Beard & Moustache -->
+                <path d="M196 178 C192 214, 206 238, 226 242 C246 238, 260 214, 256 178 C246 186, 206 186, 196 178 Z" fill="#F8FAFC"/>
+                <path d="M204 182 Q215 174 226 182 Q237 174 248 182 Q237 192 226 186 Q215 192 204 182 Z" fill="#FFFFFF"/>
+                <!-- Happy Smile -->
+                <path d="M219 191 Q226 197 233 191" stroke="#B01F18" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+
+                <!-- Santa Cap with White Fur Brim & Pom-Pom -->
+                <path d="M196 154 C202 120, 240 112, 264 134 C272 142, 274 156, 270 162 C262 152, 252 146, 246 154 Z" fill="#E03428"/>
+                <rect x="192" y="148" width="68" height="14" rx="7" fill="#FFFFFF"/>
+                <circle cx="272" cy="160" r="9" fill="#FFFFFF"/>
+              </g>
+
+              <!-- ==================== 2D WRAPPED GIFTS CLUSTER (ПОДАРУНКИ) ==================== -->
+              <g id="ny-gifts">
+                <!-- Gift 1 (Left of Tree: Electric Cyan + Gold) -->
+                <rect x="330" y="308" width="46" height="38" rx="4" fill="#00B4D8"/>
+                <rect x="326" y="302" width="54" height="10" rx="2" fill="#00E5FF"/>
+                <rect x="349" y="302" width="8" height="44" fill="#FFD166"/>
+                <path d="M353 302 C345 290, 336 296, 344 302 M353 302 C361 290, 370 296, 362 302" stroke="#FFD166" stroke-width="2.6" fill="none"/>
+
+                <!-- Gift 2 (Center Front: Crimson Copper + White) -->
+                <rect x="386" y="318" width="54" height="34" rx="4" fill="#E03C28"/>
+                <rect x="382" y="312" width="62" height="9" rx="2" fill="#FF5A1F"/>
+                <rect x="409" y="312" width="8" height="40" fill="#FFFFFF"/>
+                <path d="M413 312 C404 300, 396 306, 405 312 M413 312 C422 300, 430 306, 421 312" stroke="#FFFFFF" stroke-width="2.6" fill="none"/>
+
+                <!-- Gift 3 (Right of Tree: Warm Gold + Ruby) -->
+                <rect x="454" y="304" width="52" height="42" rx="4" fill="#F4B400"/>
+                <rect x="450" y="298" width="60" height="10" rx="2" fill="#FFD166"/>
+                <rect x="476" y="298" width="8" height="48" fill="#D93226"/>
+                <path d="M480 298 C471 286, 463 292, 472 298 M480 298 C489 286, 497 292, 488 298" stroke="#D93226" stroke-width="2.6" fill="none"/>
+
+                <!-- Gift 4 (Far Right: Emerald + Cyan) -->
+                <rect x="514" y="316" width="42" height="32" rx="4" fill="#188C64"/>
+                <rect x="511" y="310" width="48" height="9" rx="2" fill="#34D399"/>
+                <rect x="531" y="310" width="7" height="38" fill="#FFD166"/>
+
+                <!-- Gift 5 (Far Left near Santa: Deep Glass Slate + Cyan) -->
+                <rect x="114" y="314" width="44" height="34" rx="4" fill="#1B263B"/>
+                <rect x="110" y="308" width="52" height="9" rx="2" fill="#2A3B59"/>
+                <rect x="132" y="308" width="7" height="40" fill="#00E5FF"/>
+                <path d="M135 308 C127 297, 120 302, 128 308 M135 308 C143 297, 150 302, 142 308" stroke="#00E5FF" stroke-width="2.4" fill="none"/>
+              </g>
+            </svg>
+          </div>
         </div>
       </div>
     </section>

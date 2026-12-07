@@ -969,6 +969,9 @@
       });
 
       currentIdx = targetIdx;
+      if (window.KPLEHeroCanvas && typeof window.KPLEHeroCanvas.setSlideActive === 'function') {
+        window.KPLEHeroCanvas.setSlideActive(targetIdx === 0);
+      }
       renderCopy(targetIdx);
       resetTimer();
     }

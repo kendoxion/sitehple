@@ -3162,18 +3162,251 @@ html.lenis body {
     rgba(244, 245, 247, 0.74);
 }
 
-/* Top 2px Fluid Scroll Progress Bar (Driven by Motion.scroll) */
-.scroll-progress-bar {
+/* ==========================================================================
+   NEW YEAR SEQUENTIAL GARLAND PROGRESS BAR (REPLACES STATIC PROGRESS BAR)
+   Zero-Reflow: toggles only pre-composited .is-lit state on scroll up/down
+   ========================================================================== */
+
+.garland-progress {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -1px;
-  height: 2px;
-  background: linear-gradient(90deg, var(--accent-cyan) 0%, #FFFFFF 55%, var(--accent-copper) 100%);
-  transform-origin: left center;
-  transform: scaleX(0);
+  bottom: -11px;
+  height: 16px;
+  padding-inline: clamp(12px, 3vw, 36px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
   pointer-events: none;
-  z-index: 510;
+  z-index: 520;
+}
+
+.garland-wire {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 209, 102, 0.35) 50%,
+    rgba(255, 255, 255, 0.14) 100%
+  );
+}
+
+.site-header[data-theme="light"] .garland-wire {
+  background: rgba(15, 23, 42, 0.22);
+}
+
+.garland-bulb {
+  position: relative;
+  top: 3px;
+  width: 8px;
+  height: 11px;
+  border-radius: 3px 3px 50% 50%;
+  background-color: rgba(148, 163, 184, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  opacity: 0.34;
+  transform: scale(0.84);
+  transform-origin: top center;
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 220ms var(--ease-out),
+    background-color 180ms ease,
+    box-shadow 220ms ease;
+}
+
+.garland-bulb::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 4px;
+  height: 3px;
+  transform: translateX(-50%);
+  background-color: #64748B;
+  border-radius: 1px;
+}
+
+.garland-bulb.is-lit {
+  opacity: 1;
+  transform: scale(1.06);
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+.garland-bulb.is-lit.is-lead {
+  transform: scale(1.22);
+}
+
+.garland-bulb.bulb-gold.is-lit {
+  background-color: #FFD166;
+  box-shadow: 0 3px 12px rgba(255, 209, 102, 0.85);
+}
+
+.garland-bulb.bulb-cyan.is-lit {
+  background-color: #00E5FF;
+  box-shadow: 0 3px 12px rgba(0, 229, 255, 0.85);
+}
+
+.garland-bulb.bulb-red.is-lit {
+  background-color: #FF5A1F;
+  box-shadow: 0 3px 12px rgba(255, 90, 31, 0.85);
+}
+
+.garland-bulb.bulb-emerald.is-lit {
+  background-color: #34D399;
+  box-shadow: 0 3px 12px rgba(52, 211, 153, 0.85);
+}
+
+/* Keep garland crisp & uncrowded on small phones */
+@media (max-width: 640px) {
+  .garland-bulb:nth-child(n + 14) {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   NEW YEAR SIDE SPRUCE & GLASS BAUBLE DECORATIONS
+   ========================================================================== */
+
+@keyframes bauble-sway {
+  0%, 100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.2deg);
+  }
+}
+
+.festive-side-decor {
+  position: fixed;
+  top: var(--nav-height);
+  width: clamp(64px, 7.5vw, 108px);
+  z-index: 460;
+  pointer-events: none;
+  opacity: 0.88;
+  transform-origin: top center;
+  animation: bauble-sway 7s var(--ease-in-out) infinite;
+}
+
+.festive-left {
+  left: 0;
+  transform-origin: top left;
+}
+
+.festive-right {
+  right: 0;
+  transform-origin: top right;
+  animation-delay: -3.5s;
+}
+
+.festive-side-decor svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 1023px) {
+  .festive-side-decor {
+    width: 58px;
+    opacity: 0.65;
+  }
+}
+
+/* ==========================================================================
+   SECTION 6: NEW YEAR FINALE — 2D SANTA, TREE & GIFTS
+   ========================================================================== */
+
+@keyframes tree-twinkle {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.42;
+  }
+}
+
+.newyear-finale-section {
+  background-color: rgba(9, 10, 15, 0.64);
+  border-top: 1px solid var(--line-dark);
+  padding: clamp(64px, 8vw, 108px) 0 clamp(72px, 8vw, 112px);
+}
+
+.newyear-stage {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+  padding: clamp(24px, 3.6vw, 44px);
+  border-radius: 16px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(16, 22, 34, 0.68) 45%,
+    rgba(9, 12, 20, 0.82) 100%
+  );
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 22px 54px rgba(0, 0, 0, 0.38);
+}
+
+.newyear-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.newyear-heading {
+  font-size: clamp(1.85rem, 3.2vw, 2.8rem);
+}
+
+.newyear-desc {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--ink-muted);
+  max-width: 46ch;
+}
+
+.newyear-meta-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.newyear-art-frame {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: #090C14;
+}
+
+.newyear-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.tree-bulb {
+  animation: tree-twinkle 2.4s ease-in-out infinite;
+}
+
+.tree-bulb.tb-2 {
+  animation-delay: -0.8s;
+}
+
+.tree-bulb.tb-3 {
+  animation-delay: -1.6s;
+}
+
+@media (max-width: 959px) {
+  .newyear-stage {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Compact Header Mechanical Drive-Angle Pill */
@@ -3217,6 +3450,50 @@ html.lenis body {
   }
 }
 
+/* ==========================================================================
+   PERFORMANCE ENGINE: GPU CONTAINMENT, CONTENT-VISIBILITY & ZERO REPAINT COST
+   ========================================================================== */
+
+/* Skip layout/paint for off-screen sections while preserving smooth scroll height */
+.stats-section,
+.professions-section,
+.admissions-section,
+.newyear-finale-section {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 860px;
+}
+
+/* Isolate card layout/style recalculations */
+.stat-block,
+.profession-card,
+.lab-card,
+.resource-card,
+.form-panel {
+  contain: layout style;
+}
+
+/* Keep optical background caustics crisp & static (0% continuous full-page GPU repaint) */
+.stats-section::before,
+.labs-section::before,
+.admissions-section::before {
+  animation: none;
+}
+
+/* Lighter backdrop blur on mobile GPUs for locked 60fps scrolling */
+@media (max-width: 768px) {
+  .site-header,
+  .admission-terms-panel,
+  .lab-card,
+  .resource-card,
+  .form-panel,
+  .profession-card,
+  .tesla-sticky-dock,
+  .newyear-stage {
+    backdrop-filter: blur(12px) saturate(145%);
+    -webkit-backdrop-filter: blur(12px) saturate(145%);
+  }
+}
+
 /* Reduced Motion Respect (Emil Kowalski: gentler opacity transitions, zero movement) */
 @media (prefers-reduced-motion: reduce) {
   .status-pulse::after,
@@ -3224,9 +3501,8 @@ html.lenis body {
   .hero-title .line-inner,
   .btn-tesla-accent::after,
   .btn-tesla-white::after,
-  .stats-section::before,
-  .labs-section::before,
-  .admissions-section::before {
+  .festive-side-decor,
+  .tree-bulb {
     animation: none !important;
   }
 
@@ -3238,7 +3514,8 @@ html.lenis body {
   .lab-photo-slot > img,
   .btn-tesla,
   .resource-card,
-  .profession-card {
+  .profession-card,
+  .garland-bulb {
     transition-property: opacity, background-color, border-color, color !important;
     transition-duration: 180ms !important;
   }
