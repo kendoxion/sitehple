@@ -259,12 +259,12 @@
     if (animate && window.gsap && !prefersReduced) {
       window.gsap.fromTo(
         gridEl.querySelectorAll('.profession-card'),
-        { opacity: 0, y: 14 },
+        { opacity: 0, y: 8 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.42,
-          stagger: 0.04,
+          duration: 0.26,
+          stagger: 0.032,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
         }

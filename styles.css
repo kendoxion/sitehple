@@ -40,9 +40,12 @@
   --radius-sharp: 2px;
   --radius-sm: 4px;
 
-  /* Motion */
-  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Motion (Emil Kowalski Precision Curves) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-expo: var(--ease-out);
+  --ease-snap: var(--ease-out);
 }
 
 /* ==========================================================================
@@ -73,7 +76,7 @@ body {
   color: var(--ink-light);
   overflow-x: clip;
   caret-color: var(--accent-cyan);
-  transition: background-color 0.55s var(--ease-expo), color 0.55s var(--ease-expo);
+  transition: background-color 360ms var(--ease-out), color 360ms var(--ease-out);
 }
 
 ::selection {
@@ -241,7 +244,7 @@ html.lenis body {
 }
 
 /* ==========================================================================
-   TESLA-STYLE BUTTON SYSTEM
+   TESLA-STYLE BUTTON SYSTEM (EMIL KOWALSKI TACTILE PHYSICS)
    ========================================================================== */
 
 .btn-tesla {
@@ -259,21 +262,21 @@ html.lenis body {
   cursor: pointer;
   border: 1px solid transparent;
   transition:
-    background-color 0.28s var(--ease-expo),
-    color 0.28s var(--ease-expo),
-    border-color 0.28s var(--ease-expo),
-    transform 0.28s var(--ease-expo);
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.btn-tesla:active {
+  transform: scale(0.97);
 }
 
 .btn-tesla svg {
   width: 16px;
   height: 16px;
   stroke-width: 1.75;
-  transition: transform 0.28s var(--ease-expo);
-}
-
-.btn-tesla:hover svg {
-  transform: translateX(3px);
+  transition: transform 180ms var(--ease-out);
 }
 
 .btn-tesla-primary {
@@ -282,23 +285,29 @@ html.lenis body {
   border-color: var(--ink-light);
 }
 
-.btn-tesla-primary:hover {
-  background-color: var(--accent-cyan);
-  border-color: var(--accent-cyan);
-  color: var(--bg-cosmic);
-}
-
 .btn-tesla-ghost {
   background-color: rgba(248, 250, 252, 0.06);
   color: var(--ink-light);
   border-color: rgba(248, 250, 252, 0.28);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
 }
 
-.btn-tesla-ghost:hover {
-  background-color: rgba(248, 250, 252, 0.14);
-  border-color: var(--ink-light);
+@media (hover: hover) and (pointer: fine) {
+  .btn-tesla:hover svg {
+    transform: translateX(3px);
+  }
+
+  .btn-tesla-primary:hover {
+    background-color: var(--accent-cyan);
+    border-color: var(--accent-cyan);
+    color: var(--bg-cosmic);
+  }
+
+  .btn-tesla-ghost:hover {
+    background-color: rgba(248, 250, 252, 0.14);
+    border-color: var(--ink-light);
+  }
 }
 
 .btn-full {
@@ -306,7 +315,7 @@ html.lenis body {
 }
 
 /* ==========================================================================
-   FIXED GLASSMORPHISM NAVBAR
+   FIXED OPTICAL LIQUID GLASS NAVBAR
    ========================================================================== */
 
 .site-header {
@@ -317,23 +326,29 @@ html.lenis body {
   z-index: 500;
   height: var(--nav-height);
   background-color: rgba(9, 10, 15, 0.56);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
   border-bottom: 1px solid var(--line-dark);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.05);
   transition:
-    background-color 0.4s var(--ease-expo),
-    border-color 0.4s var(--ease-expo),
-    color 0.4s var(--ease-expo);
+    background-color 260ms var(--ease-out),
+    border-color 260ms var(--ease-out),
+    color 260ms var(--ease-out),
+    box-shadow 260ms var(--ease-out);
 }
 
 .site-header.is-scrolled {
-  background-color: rgba(9, 10, 15, 0.84);
+  background-color: rgba(9, 10, 15, 0.82);
+  box-shadow:
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 12px 32px rgba(0, 0, 0, 0.28);
 }
 
 /* Polarity Flip Over Light Showcase Section */
 .site-header[data-theme="light"] {
   background-color: rgba(244, 245, 247, 0.82);
   border-bottom-color: var(--line-light);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.65);
   color: var(--ink-dark);
 }
 
@@ -360,9 +375,11 @@ html.lenis body {
   border-color: var(--ink-dark);
 }
 
-.site-header[data-theme="light"] .btn-nav-cta:hover {
-  background-color: var(--accent-cyan-deep);
-  border-color: var(--accent-cyan-deep);
+@media (hover: hover) and (pointer: fine) {
+  .site-header[data-theme="light"] .btn-nav-cta:hover {
+    background-color: var(--accent-cyan-deep);
+    border-color: var(--accent-cyan-deep);
+  }
 }
 
 .site-header[data-theme="light"] .menu-line {
@@ -460,7 +477,7 @@ html.lenis body {
   background-color: var(--accent-cyan);
   transform: scaleX(0);
   transform-origin: right;
-  transition: transform 0.32s var(--ease-expo);
+  transition: transform 220ms var(--ease-out);
 }
 
 .site-header[data-theme="light"] .nav-link::after {
@@ -499,9 +516,14 @@ html.lenis body {
   font-weight: 600;
   white-space: nowrap;
   transition:
-    background-color 0.25s var(--ease-expo),
-    border-color 0.25s var(--ease-expo),
-    color 0.25s var(--ease-expo);
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.btn-nav-cta:active {
+  transform: scale(0.97);
 }
 
 .btn-nav-cta svg {
@@ -510,10 +532,12 @@ html.lenis body {
   stroke-width: 1.8;
 }
 
-.btn-nav-cta:hover {
-  background-color: var(--accent-cyan);
-  border-color: var(--accent-cyan);
-  color: var(--bg-cosmic);
+@media (hover: hover) and (pointer: fine) {
+  .btn-nav-cta:hover {
+    background-color: var(--accent-cyan);
+    border-color: var(--accent-cyan);
+    color: var(--bg-cosmic);
+  }
 }
 
 /* Mobile Menu Button */
@@ -1016,7 +1040,7 @@ html.lenis body {
   background-color: var(--ink-dark);
   border-radius: var(--radius-sharp);
   z-index: 1;
-  transition: transform 0.36s var(--ease-expo), width 0.36s var(--ease-expo);
+  transition: transform 240ms var(--ease-in-out), width 240ms var(--ease-in-out);
   pointer-events: none;
 }
 
@@ -1036,11 +1060,17 @@ html.lenis body {
   color: var(--ink-muted-on-light);
   cursor: pointer;
   white-space: nowrap;
-  transition: color 0.25s ease;
+  transition: color 180ms ease, transform 140ms var(--ease-out);
 }
 
-.tesla-tab:hover {
-  color: var(--ink-dark);
+.tesla-tab:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tesla-tab:hover {
+    color: var(--ink-dark);
+  }
 }
 
 .tesla-tab.is-active {
@@ -1213,15 +1243,17 @@ html.lenis body {
   width: 15px;
   height: 15px;
   stroke-width: 1.8;
-  transition: transform 0.28s var(--ease-expo);
+  transition: transform 180ms var(--ease-out);
 }
 
-.profession-card:hover .prof-more-cta {
-  color: var(--accent-cyan-deep);
-}
+@media (hover: hover) and (pointer: fine) {
+  .profession-card:hover .prof-more-cta {
+    color: var(--accent-cyan-deep);
+  }
 
-.profession-card:hover .prof-more-cta svg {
-  transform: translateX(4px);
+  .profession-card:hover .prof-more-cta svg {
+    transform: translateX(4px);
+  }
 }
 
 /* ==========================================================================
@@ -1237,7 +1269,7 @@ html.lenis body {
   -webkit-backdrop-filter: blur(6px);
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.35s var(--ease-expo), visibility 0.35s;
+  transition: opacity 250ms var(--ease-out), visibility 250ms;
 }
 
 .dossier-backdrop.is-open {
@@ -1259,7 +1291,7 @@ html.lenis body {
   display: flex;
   flex-direction: column;
   transform: translateX(100%);
-  transition: transform 0.42s var(--ease-expo);
+  transition: transform 420ms var(--ease-drawer);
 }
 
 .dossier-drawer.is-open {
@@ -1665,6 +1697,7 @@ html.lenis body {
   position: relative;
   width: 100%;
   min-height: 300px;
+  aspect-ratio: 3 / 2;
   background-color: #0D1017;
   border: 1px solid var(--line-dark-strong);
   border-radius: var(--radius-sharp);
@@ -1674,7 +1707,17 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* Automatic Seamless Styling When Real Photo <img> Is Inserted Later */
+.lab-photo-slot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(9, 10, 15, 0.08) 0%, rgba(9, 10, 15, 0) 40%, rgba(9, 10, 15, 0.28) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* Automatic Seamless Styling For Real Laboratory Photo <img> */
 .lab-photo-slot > img {
   position: absolute;
   inset: 0;
@@ -1682,7 +1725,14 @@ html.lenis body {
   height: 100%;
   object-fit: cover;
   display: block;
-  z-index: 2;
+  z-index: 1;
+  transition: transform 320ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lab-card:hover .lab-photo-slot > img {
+    transform: scale(1.03);
+  }
 }
 
 .slot-reticle {
@@ -1701,37 +1751,6 @@ html.lenis body {
 .slot-tr { top: 12px; right: 12px; border-top-width: 1.5px; border-right-width: 1.5px; }
 .slot-bl { bottom: 12px; left: 12px; border-bottom-width: 1.5px; border-left-width: 1.5px; }
 .slot-br { bottom: 12px; right: 12px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
-
-.slot-placeholder-content {
-  position: relative;
-  z-index: 1;
-  padding: 24px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-
-.slot-icon {
-  width: 28px;
-  height: 28px;
-  color: var(--ink-muted);
-  stroke-width: 1.4;
-}
-
-.slot-code {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.12em;
-  color: var(--accent-cyan);
-}
-
-.slot-caption {
-  font-size: 0.8rem;
-  color: var(--ink-muted);
-  max-width: 26ch;
-}
 
 /* ==========================================================================
    SECTION 5: COMMUNITY, CONTACTS & APPLICATION FORM
@@ -1761,19 +1780,25 @@ html.lenis body {
   border: 1px solid var(--line-dark-strong);
   border-radius: var(--radius-sm);
   transition:
-    border-color 0.3s var(--ease-expo),
-    background-color 0.3s var(--ease-expo),
-    transform 0.3s var(--ease-expo);
+    border-color 180ms ease,
+    background-color 180ms ease,
+    transform 180ms var(--ease-out);
 }
 
-.resource-card:hover {
-  background-color: var(--bg-graphite-elevated);
-  border-color: var(--accent-cyan);
-  transform: translateY(-2px);
+.resource-card:active {
+  transform: scale(0.99);
 }
 
-.resource-facebook:hover {
-  border-color: var(--accent-copper);
+@media (hover: hover) and (pointer: fine) {
+  .resource-card:hover {
+    background-color: var(--bg-graphite-elevated);
+    border-color: var(--accent-cyan);
+    transform: translateY(-2px);
+  }
+
+  .resource-facebook:hover {
+    border-color: var(--accent-copper);
+  }
 }
 
 .resource-top {
@@ -2277,7 +2302,15 @@ html.lenis body {
   color: var(--ink-muted);
 }
 
-/* Technical Toast */
+.footer-credits {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-dark);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+/* Technical Toast (Emil Kowalski Symmetric Bottom Recipe) */
 .tech-toast {
   position: fixed;
   right: 24px;
@@ -2294,8 +2327,8 @@ html.lenis body {
   box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
   opacity: 0;
   visibility: hidden;
-  transform: translateY(16px);
-  transition: opacity 0.32s var(--ease-expo), transform 0.32s var(--ease-expo), visibility 0.32s;
+  transform: translateY(100%);
+  transition: opacity 380ms ease, transform 380ms ease, visibility 380ms;
 }
 
 .tech-toast.is-visible {
@@ -2522,14 +2555,29 @@ html.lenis body {
   }
 }
 
-/* Reduced Motion Respect */
+/* Reduced Motion Respect (Emil Kowalski: gentler opacity transitions, zero movement) */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .status-pulse::after,
+  .scroll-runner {
+    animation: none !important;
+  }
+
+  .dossier-drawer,
+  .mobile-drawer,
+  .tech-toast,
+  .tab-indicator,
+  .lab-photo-slot > img,
+  .btn-tesla,
+  .resource-card {
+    transition-property: opacity, background-color, border-color, color !important;
+    transition-duration: 180ms !important;
+  }
+
+  .tech-toast {
+    transform: none !important;
+  }
+
+  html {
     scroll-behavior: auto !important;
   }
 }
