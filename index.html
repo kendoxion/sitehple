@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090A0F">
+  <title>ХПЛЕ — Хмельницький професійний ліцей електроніки</title>
+  <meta name="description" content="Державний навчальний заклад «Хмельницький професійний ліцей електроніки» (засновано у 1975 році). Мікроелектроніка, автодіагностика, комп'ютерні системи, системи безпеки та кліматична інженерія. Безоплатне навчання, стипендія, гуртожиток.">
+
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-dark">
+  <a href="#main-content" class="skip-link">Перейти до основного змісту</a>
+
+  <!-- FIXED GLASSMORPHISM NAVBAR -->
+  <header class="site-header" id="site-header" data-theme="dark">
+    <div class="header-inner">
+      <a href="#hero" class="brand-mark" aria-label="ХПЛЕ — На початок сторінки">
+        <span class="status-pulse" aria-hidden="true"></span>
+        <span class="brand-code">ХПЛЕ <span class="brand-sep">//</span> 1975</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Головна навігація">
+        <a href="#professions" class="nav-link">Професії</a>
+        <a href="#laboratories" class="nav-link">Лабораторії</a>
+        <a href="#admission-terms" class="nav-link">Умови вступу</a>
+        <a href="#contacts" class="nav-link">Контакти</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#application-form" class="btn-nav-cta" data-scroll-target="#application-form">
+          <span>Подати заявку</span>
+          <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+        </a>
+
+        <button
+          type="button"
+          class="mobile-menu-toggle"
+          id="mobile-menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Відкрити меню навігації"
+        >
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <nav class="mobile-nav-links" aria-label="Мобільна навігація">
+        <a href="#professions" class="mobile-nav-link">
+          <span class="mono-idx">01</span>
+          <span>Професії</span>
+        </a>
+        <a href="#laboratories" class="mobile-nav-link">
+          <span class="mono-idx">02</span>
+          <span>Лабораторії</span>
+        </a>
+        <a href="#admission-terms" class="mobile-nav-link">
+          <span class="mono-idx">03</span>
+          <span>Умови вступу</span>
+        </a>
+        <a href="#contacts" class="mobile-nav-link">
+          <span class="mono-idx">04</span>
+          <span>Контакти</span>
+        </a>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <a href="#application-form" class="btn-tesla btn-tesla-primary btn-full mobile-cta">
+          Подати заявку
+        </a>
+        <p class="mobile-drawer-meta">49.4196° N, 26.9794° E • Хмельницький</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ===================================================================
+         SECTION 1: HERO SCREEN (min-height: 100vh)
+         =================================================================== -->
+    <section class="hero-section" id="hero" data-section-theme="dark">
+      <canvas id="pcb-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <!-- Peripheral Telemetry Coordinates -->
+      <div class="hero-hud-corners" aria-hidden="true">
+        <div class="hud-corner hud-tl">
+          <span class="hud-label">SYS.LOC</span>
+          <span class="hud-val">49°25'10"N 26°58'46"E</span>
+        </div>
+        <div class="hud-corner hud-tr">
+          <span class="hud-label">CH1 / OSC</span>
+          <span class="hud-val" id="osc-freq-readout">2.40 MHz • 5.0V</span>
+        </div>
+      </div>
+
+      <div class="hero-container">
+        <div class="hero-content">
+          <p class="hero-telemetry reveal-clip" data-hero-reveal>
+            [ ДЕРЖАВНИЙ НАВЧАЛЬНИЙ ЗАКЛАД • ЗАСНОВАНО 1975 ]
+          </p>
+
+          <h1 class="hero-title" data-hero-title>
+            <span class="line-wrap"><span class="line-inner">Хмельницький</span></span>
+            <span class="line-wrap"><span class="line-inner">професійний ліцей</span></span>
+            <span class="line-wrap"><span class="line-inner">електроніки</span></span>
+          </h1>
+
+          <p class="hero-subtitle" data-hero-reveal>
+            Мікроелектроніка. Автодіагностика. Комп'ютерні системи.
+            Опануй реальні інженерні технології.
+          </p>
+
+          <div class="hero-actions" data-hero-reveal>
+            <a href="#professions" class="btn-tesla btn-tesla-primary" data-scroll-target="#professions">
+              <span>Обрати професію</span>
+            </a>
+            <a href="#admissions" class="btn-tesla btn-tesla-ghost" data-scroll-target="#admissions">
+              <span>Приймальна комісія</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Scroll Indicator -->
+      <a href="#telemetry" class="scroll-indicator" aria-label="Прокрутити вниз до статистики" data-scroll-target="#telemetry">
+        <span class="scroll-label">SCROLL TO EXPLORE</span>
+        <span class="scroll-track" aria-hidden="true">
+          <span class="scroll-runner"></span>
+        </span>
+      </a>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 2: TELEMETRY & FACTS (STATS HUD) + ADMISSION TERMS
+         =================================================================== -->
+    <section class="stats-section" id="telemetry" data-section-theme="dark">
+      <div class="container">
+        <div class="section-meta-bar">
+          <span class="mono-tag">ТЕЛЕМЕТРІЯ ЗАКЛАДУ</span>
+          <span class="mono-tag mono-muted">ХМЕЛЬНИЦЬКИЙ • УКРАЇНА</span>
+        </div>
+
+        <div class="stats-hud-grid" role="list">
+          <article class="stat-block" role="listitem">
+            <div class="stat-top">
+              <span class="stat-code">EST.YEAR</span>
+              <i data-lucide="cpu" class="stat-icon" aria-hidden="true"></i>
+            </div>
+            <div class="stat-value">
+              <span class="counter" data-target="1975" data-start="1920" data-suffix="">1975</span>
+            </div>
+            <p class="stat-desc">рік заснування та інженерної школи</p>
+          </article>
+
+          <article class="stat-block" role="listitem">
+            <div class="stat-top">
+              <span class="stat-code">SPEC.COUNT</span>
+              <i data-lucide="layers" class="stat-icon" aria-hidden="true"></i>
+            </div>
+            <div class="stat-value">
+              <span class="counter" data-target="8" data-start="0" data-suffix="">8</span>
+            </div>
+            <p class="stat-desc">актуальних технічних професій</p>
+          </article>
+
+          <article class="stat-block" role="listitem">
+            <div class="stat-top">
+              <span class="stat-code">STATE.FUND</span>
+              <i data-lucide="shield-check" class="stat-icon" aria-hidden="true"></i>
+            </div>
+            <div class="stat-value">
+              <span class="counter" data-target="100" data-start="0" data-suffix="%">100%</span>
+            </div>
+            <p class="stat-desc">безоплатне навчання та державна стипендія</p>
+          </article>
+
+          <article class="stat-block" role="listitem">
+            <div class="stat-top">
+              <span class="stat-code">CAMPUS.FEE</span>
+              <i data-lucide="building-2" class="stat-icon" aria-hidden="true"></i>
+            </div>
+            <div class="stat-value stat-value-accent">
+              <span class="counter" data-target="0" data-start="4800" data-suffix=" ₴">0 ₴</span>
+            </div>
+            <p class="stat-desc">безкоштовний гуртожиток для іногородніх</p>
+          </article>
+        </div>
+
+        <!-- Admission Conditions Technical Strip -->
+        <div class="admission-terms-panel" id="admission-terms">
+          <div class="terms-header">
+            <h2 class="terms-heading reveal-heading">Умови вступу та навчання</h2>
+            <p class="terms-lead">Зарахування здійснюється за державним замовленням без результатів НМТ — за співбесідою та конкурсом свідоцтв про освіту.</p>
+          </div>
+
+          <div class="terms-grid">
+            <div class="term-cell">
+              <span class="term-index">БАЗА 09</span>
+              <h3 class="term-title">Після 9 класу — 3 роки</h3>
+              <p class="term-text">Паралельне здобуття повної загальної середньої освіти та державного диплома кваліфікованого робітника.</p>
+            </div>
+            <div class="term-cell">
+              <span class="term-index">БАЗА 11</span>
+              <h3 class="term-title">Після 11 класу — 1,5 роки</h3>
+              <p class="term-text">Інтенсивна професійна та лабораторна підготовка з фокусом на виробничу практику на підприємствах.</p>
+            </div>
+            <div class="term-cell">
+              <span class="term-index">ЗАБЕЗПЕЧЕННЯ</span>
+              <h3 class="term-title">Стипендія та гуртожиток</h3>
+              <p class="term-text">Щомісячна академічна стипендія, повне бюджетне фінансування та проживання у гуртожитку ліцею без оплати.</p>
+            </div>
+            <div class="term-cell">
+              <span class="term-index">ДОКУМЕНТИ</span>
+              <h3 class="term-title">Пакет для подачі</h3>
+              <p class="term-text">Заява, документ про освіту з додатком, копія ID-картки або свідоцтва про народження, медична довідка 086-о, 6 фото 3×4.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 3: INTERACTIVE PROFESSIONS CATALOG (LIGHT #F4F5F7 SHOWCASE)
+         =================================================================== -->
+    <section class="professions-section" id="professions" data-section-theme="light">
+      <div class="container">
+        <div class="professions-header">
+          <div class="professions-title-block">
+            <h2 class="section-heading-light reveal-heading">Інженерні та технічні професії</h2>
+            <p class="section-lead-light">
+              Оберіть напрям підготовки та натисніть на картку спеціальності, щоб переглянути навчальні модулі, лабораторне обладнання та професійні перспективи.
+            </p>
+          </div>
+
+          <!-- Tesla-style Filter Tabs -->
+          <div class="filter-bar-wrap">
+            <div class="tesla-tabs" role="tablist" aria-label="Фільтр професій за базою вступу">
+              <div class="tab-indicator" id="tab-indicator" aria-hidden="true"></div>
+              <button type="button" class="tesla-tab is-active" role="tab" aria-selected="true" data-filter="all">
+                Усі професії <span class="tab-count">8</span>
+              </button>
+              <button type="button" class="tesla-tab" role="tab" aria-selected="false" data-filter="9">
+                Після 9 класу (3 роки) <span class="tab-count">5</span>
+              </button>
+              <button type="button" class="tesla-tab" role="tab" aria-selected="false" data-filter="11">
+                Після 11 класу (1,5 роки) <span class="tab-count">6</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Strict Modular Grid -->
+        <div class="professions-grid" id="professions-grid" aria-live="polite">
+          <!-- Populated cleanly via JS from structured catalog data & accessible fallback -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Profession Technical Dossier Slide-Over Panel -->
+    <div class="dossier-backdrop" id="dossier-backdrop" aria-hidden="true"></div>
+    <aside
+      class="dossier-drawer"
+      id="dossier-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="dossier-title"
+      aria-hidden="true"
+    >
+      <div class="dossier-header">
+        <div class="dossier-meta">
+          <span class="dossier-code" id="dossier-code">КОД 7241</span>
+          <span class="dossier-base-badge" id="dossier-base">Після 9 та 11 класу</span>
+        </div>
+        <button type="button" class="dossier-close" id="dossier-close" aria-label="Закрити панель спеціальності">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="dossier-body" data-lenis-prevent>
+        <h3 class="dossier-title" id="dossier-title">Назва професії</h3>
+        <p class="dossier-summary" id="dossier-summary"></p>
+
+        <div class="dossier-specs-row">
+          <div class="spec-item">
+            <span class="spec-label">ТЕРМІН НАВЧАННЯ</span>
+            <span class="spec-value" id="dossier-duration">—</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">ФОРМА ФІНАНСУВАННЯ</span>
+            <span class="spec-value">Державний бюджет</span>
+          </div>
+        </div>
+
+        <div class="dossier-block">
+          <h4 class="dossier-subhead">Ключові інженерні модулі та навички</h4>
+          <ul class="dossier-list" id="dossier-skills"></ul>
+        </div>
+
+        <div class="dossier-block">
+          <h4 class="dossier-subhead">Обладнання та практика</h4>
+          <p class="dossier-text" id="dossier-equipment"></p>
+        </div>
+
+        <div class="dossier-block">
+          <h4 class="dossier-subhead">Перспективи працевлаштування</h4>
+          <div class="dossier-careers" id="dossier-careers"></div>
+        </div>
+      </div>
+
+      <div class="dossier-footer">
+        <button type="button" class="btn-tesla btn-tesla-primary btn-full" id="dossier-apply-btn">
+          <span>Подати заявку на цю професію</span>
+          <i data-lucide="arrow-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ===================================================================
+         SECTION 4: LABORATORIES & PRACTICE (GSAP PINNED HORIZONTAL SCROLL)
+         =================================================================== -->
+    <section class="labs-section" id="laboratories" data-section-theme="dark">
+      <div class="labs-pin-wrapper" id="labs-pin-wrapper">
+        <div class="labs-topbar">
+          <div class="labs-heading-group">
+            <h2 class="section-heading-dark reveal-heading">Лабораторії та виробничі стенди</h2>
+          </div>
+
+          <div class="labs-telemetry">
+            <div class="labs-counter">
+              <span class="labs-current" id="labs-current-idx">01</span>
+              <span class="labs-divider">/</span>
+              <span class="labs-total">04</span>
+            </div>
+            <div class="labs-progress-track" aria-hidden="true">
+              <div class="labs-progress-fill" id="labs-progress-fill"></div>
+            </div>
+            <span class="labs-hint">SCROLL HORIZONTAL</span>
+          </div>
+        </div>
+
+        <div class="labs-viewport">
+          <div class="labs-track" id="labs-track">
+
+            <!-- LAB 01 -->
+            <article class="lab-card" data-lab-index="01">
+              <div class="lab-card-header">
+                <span class="lab-code">01 // ЛАБОРАТОРІЯ МІКРОЕЛЕКТРОНІКИ</span>
+                <span class="lab-status">
+                  <span class="status-dot-cyan" aria-hidden="true"></span>
+                  STAND READY
+                </span>
+              </div>
+
+              <div class="lab-card-grid">
+                <div class="lab-info-col">
+                  <h3 class="lab-title">Монтаж, діагностика та ремонт електронних вузлів</h3>
+                  <p class="lab-desc">
+                    Паяльні станції, цифрові осцилографи, лабораторні блоки живлення, вимірювальні стенди та реальні багатошарові друковані плати. Від читання принципових схем до компонентного BGA/SMD ремонту.
+                  </p>
+
+                  <div class="lab-spec-chips">
+                    <span class="lab-chip">SMD / BGA паяння</span>
+                    <span class="lab-chip">Цифрова осцилографія</span>
+                    <span class="lab-chip">Тестування силових кіл</span>
+                  </div>
+
+                  <!-- Stylized Technical Schematic SVG 01: IC + Oscilloscope -->
+                  <div class="lab-schematic" aria-hidden="true">
+                    <svg viewBox="0 0 420 150" fill="none" xmlns="http://www.w3.org/2000/svg" class="schematic-svg">
+                      <defs>
+                        <pattern id="grid-01" width="20" height="20" patternUnits="userSpaceOnUse">
+                          <path d="M 20 0 L 0 0 0 20" stroke="rgba(255,255,255,0.05)" stroke-width="0.75"/>
+                        </pattern>
+                      </defs>
+                      <rect width="420" height="150" fill="url(#grid-01)"/>
+                      <!-- IC Package -->
+                      <rect x="44" y="38" width="76" height="76" stroke="#00E5FF" stroke-width="1.2"/>
+                      <rect x="54" y="48" width="56" height="56" stroke="rgba(0,229,255,0.35)" stroke-width="0.8" stroke-dasharray="3 3"/>
+                      <circle cx="58" cy="52" r="2.5" fill="#FF5A1F"/>
+                      <text x="64" y="80" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="8">MCU-32</text>
+                      <!-- IC Pins Left/Right -->
+                      <g stroke="#00E5FF" stroke-width="1">
+                        <line x1="28" y1="48" x2="44" y2="48"/>
+                        <line x1="28" y1="62" x2="44" y2="62"/>
+                        <line x1="28" y1="76" x2="44" y2="76"/>
+                        <line x1="28" y1="90" x2="44" y2="90"/>
+                        <line x1="28" y1="104" x2="44" y2="104"/>
+                        <line x1="120" y1="48" x2="152" y2="48"/>
+                        <line x1="120" y1="68" x2="172" y2="68"/>
+                        <line x1="120" y1="88" x2="152" y2="88"/>
+                        <line x1="120" y1="104" x2="140" y2="104"/>
+                      </g>
+                      <!-- PCB Trace Routing to Scope -->
+                      <path d="M152 48 L174 26 L220 26" stroke="rgba(0,229,255,0.6)" stroke-width="1"/>
+                      <path d="M172 68 L220 68" stroke="#FF5A1F" stroke-width="1.2"/>
+                      <path d="M152 88 L178 114 L220 114" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+                      <circle cx="220" cy="26" r="2.5" fill="#00E5FF"/>
+                      <circle cx="220" cy="68" r="2.5" fill="#FF5A1F"/>
+                      <circle cx="220" cy="114" r="2.5" fill="#94A3B8"/>
+                      <!-- Oscilloscope Viewport -->
+                      <rect x="234" y="18" width="168" height="114" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+                      <line x1="234" y1="75" x2="402" y2="75" stroke="rgba(255,255,255,0.1)" stroke-dasharray="2 3"/>
+                      <path d="M242 75 Q256 30 270 75 T298 75 T326 75 T354 75 T382 75 L394 75" stroke="#00E5FF" stroke-width="1.5" fill="none"/>
+                      <path d="M242 98 L266 98 L266 56 L296 56 L296 98 L334 98 L334 56 L364 56 L364 98 L394 98" stroke="#FF5A1F" stroke-width="1" stroke-opacity="0.8" fill="none"/>
+                      <text x="242" y="32" fill="#00E5FF" font-family="JetBrains Mono, monospace" font-size="7.5">CH1 5.0V/DIV</text>
+                      <text x="336" y="32" fill="#FF5A1F" font-family="JetBrains Mono, monospace" font-size="7.5">PWM 40kHz</text>
+                    </svg>
+                  </div>
+                </div>
+
+                <!-- Photo Slot for User Real Imagery -->
+                <div class="lab-media-col">
+                  <div class="lab-photo-slot" data-slot="lab-microelectronics">
+                    <div class="slot-reticle slot-tl" aria-hidden="true"></div>
+                    <div class="slot-reticle slot-tr" aria-hidden="true"></div>
+                    <div class="slot-reticle slot-bl" aria-hidden="true"></div>
+                    <div class="slot-reticle slot-br" aria-hidden="true"></div>
+                    <div class="slot-placeholder-content">
+                      <i data-lucide="camera" class="slot-icon" aria-hidden="true"></i>
+                      <span class="slot-code">IMG_SLOT // 01_MICROELECTRONICS</span>
+                      <span class="slot-caption">Область для фотографії лабораторії (.lab-photo-slot)</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- LAB 02 -->
+            <article class="lab-card" data-lab-index="02">
+              <div class="lab-card-header">
+                <span class="lab-code">02 // ЦЕНТР АВТОДІАГНОСТИКИ</span>
+                <span class="lab-status">
+                  <span class="status-dot-copper" aria-hidden="true"></span>
+                  OBD-II / CAN BUS
+                </span>
+              </div>
+
+              <div class="lab-card-grid">
+                <div class="lab-info-col">
+                  <h3 class="lab-title">Електроніка та цифрові шини сучасних автомобілів</h3>
+                  <p class="lab-desc">
+                    Професійні діагностичні сканери ЕБУ, мотор-тестери, стенди перевірки генераторів і стартерів, аналіз CAN/LIN-шин та датчиків бортової електроніки реального автотранспорту.
+                  </p>
+
+                  <div class="lab-spec-chips">
+                    <span class="lab-chip">Сканери ЕБУ</span>
+                    <span class="lab-chip">CAN / LIN топологія</span>
+                    <span class="lab-chip">Автоелектрика 12V/24V</span>
+                  </div>
+
+                  <!-- Stylized Technical Schematic SVG 02: Vehicle ECU & CAN Bus -->
+                  <div class="lab-schematic" aria-hidden="true">
+                    <svg viewBox="0 0 420 150" fill="none" xmlns="http://www.w3.org/2000/svg" class="schematic-svg">
+                      <defs>
+                        <pattern id="grid-02" width="20" height="20" patternUnits="userSpaceOnUse">
+                          <path d="M 20 0 L 0 0 0 20" stroke="rgba(255,255,255,0.05)" stroke-width="0.75"/>
+                        </pattern>
+                      </defs>
+                      <rect width="420" height="150" fill="url(#grid-02)"/>
+                      <!-- Chassis Wireframe -->
+                      <path d="M52 102 L68 58 L138 40 L268 40 L338 58 L364 102 Z" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+                      <circle cx="108" cy="106" r="18" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+                      <circle cx="108" cy="106" r="7" stroke="#00E5FF" stroke-width="1"/>
+                      <circle cx="308" cy="106" r="18" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+                      <circle cx="308" cy="106" r="7" stroke="#00E5FF" stroke-width="1"/>
+                      <!-- CAN Bus Spine -->
+                      <line x1="94" y1="74" x2="324" y2="74" stroke="#00E5FF" stroke-width="1.5"/>
+                      <line x1="94" y1="79" x2="324" y2="79" stroke="#FF5A1F" stroke-width="1" stroke-dasharray="4 3"/>
+                      <!-- ECU Modules -->
+                      <rect x="82" y="54" width="44" height="16" fill="#090A0F" stroke="#00E5FF" stroke-width="1"/>
+                      <text x="90" y="65" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="7.5">ECU</text>
+                      <rect x="184" y="48" width="54" height="18" fill="#090A0F" stroke="#FF5A1F" stroke-width="1"/>
+                      <text x="193" y="60" fill="#FF5A1F" font-family="JetBrains Mono, monospace" font-size="7.5">GATEWAY</text>
+                      <rect x="284" y="54" width="44" height="16" fill="#090A0F" stroke="#00E5FF" stroke-width="1"/>
+                      <text x="292" y="65" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="7.5">ABS</text>
+                      <!-- Vertical Taps -->
+                      <line x1="104" y1="70" x2="104" y2="74" stroke="#00E5FF"/>
+                      <line x1="211" y1="66" x2="211" y2="74" stroke="#FF5A1F"/>
+                      <line x1="306" y1="70" x2="306" y2="74" stroke="#00E5FF"/>
+                      <text x="20" y="22" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="7.5">CAN_H / CAN_L • 500 KBPS</text>
+                      <text x="304" y="22" fill="#00E5FF" font-family="JetBrains Mono, monospace" font-size="7.5">DTC: 0 ERRORS</text>
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="lab-media-col">
+                  <div class="lab-photo-slot" data-slot="lab-autodiagnostics">
+                    <div class="slot-reticle slot-tl" aria-hidden="true"></div>
+                    <div class="slot-reticle slot-tr" aria-hidden="true"></div>
+                    <div class="slot-reticle slot-bl" aria-hidden="true"></div>
+                    <div class="slot-reticle slot-br" aria-hidden="true"></div>
+                    <div class="slot-placeholder-content">
+                      <i data-lucide="camera" class="slot-icon" aria-hidden="true"></i>
+                      <span class="slot-code">IMG_SLOT // 02_AUTODIAGNOSTICS</span>
+                      <span class="slot-caption">Область для фотографії центру автодіагностики (.lab-photo-slot)</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- LAB 03 -->
+            <article class="lab-card" data-lab-index="03">
+              <div class="lab-card-header">
+                <span class="lab-code">03 // IT ТА МЕРЕЖЕВІ ТЕХНОЛОГІЇ</span>
+                <span class="lab-status">
+                  <span class="status-dot-cyan" aria-hidden="true"></span>
+                  10GBASE-T ACTIVE
+                </span>
+              </div>
+
+              <div class="lab-card-grid">
+                <div class="lab-info-col">
+                  <h3 class="lab-title">Архітектура ПК, сервери та мережева інфраструктура</h3>
+                  <p class="lab-desc">
+                    Збірка та апаратна діагностика обчислювальної техніки, обслуговування материнських плат і периферії, прокладання СКС, налаштування маршрутизаторів, комутаторів і локальних мереж.
+                  </p>
+
+                  <div class="lab-spec-chips">
+                    <span class="lab-chip">Діагностика ПК</span>
+                    <span class="lab-chip">Локальні мережі LAN</span>
+                    <span class="lab-chip">Серверні стійки</span>
+                  </div>
+
+                  <!-- Stylized Technical Schematic SVG 03: Network Rack & Topology -->
+                  <div class="lab-schematic" aria-hidden="true">
+                    <svg viewBox="0 0 420 150" fill="none" xmlns="http://www.w3.org/2000/svg" class="schematic-svg">
+                      <defs>
+                        <pattern id="grid-03" width="20" height="20" patternUnits="userSpaceOnUse">
+                          <path d="M 20 0 L 0 0 0 20" stroke="rgba(255,255,255,0.05)" stroke-width="0.75"/>
+                        </pattern>
+                      </defs>
+                      <rect width="420" height="150" fill="url(#grid-03)"/>
+                      <!-- Server Rack Left -->
+                      <rect x="28" y="24" width="110" height="102" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+                      <rect x="36" y="34" width="94" height="18" stroke="#00E5FF" stroke-width="1"/>
+                      <circle cx="45" cy="43" r="2" fill="#00E5FF"/>
+                      <circle cx="53" cy="43" r="2" fill="#FF5A1F"/>
+                      <line x1="66" y1="43" x2="122" y2="43" stroke="rgba(255,255,255,0.25)" stroke-dasharray="3 2"/>
+                      <rect x="36" y="60" width="94" height="18" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+                      <circle cx="45" cy="69" r="2" fill="#00E5FF"/>
+                      <line x1="66" y1="69" x2="122" y2="69" stroke="rgba(255,255,255,0.2)" stroke-dasharray="3 2"/>
+                      <rect x="36" y="86" width="94" height="18" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+                      <circle cx="45" cy="95" r="2" fill="#00E5FF"/>
+                      <line x1="66" y1="95" x2="122" y2="95" stroke="rgba(255,255,255,0.2)" stroke-dasharray="3 2"/>
+                      <!-- Topology Lines -->
+                      <path d="M138 43 L194 43 L220 75 L278 75" stroke="#00E5FF" stroke-width="1.2"/>
+                      <path d="M138 69 L186 69 L212 38 L278 38" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+                      <path d="M138 95 L194 95 L218 112 L278 112" stroke="#FF5A1F" stroke-width="1" stroke-dasharray="4 2"/>
+                      <!-- Workstations Right -->
+                      <rect x="278" y="24" width="114" height="26" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+                      <text x="290" y="40" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="8">NODE_01 // VLAN10</text>
+                      <rect x="278" y="62" width="114" height="26" stroke="#00E5FF" stroke-width="1"/>
+                      <text x="290" y="78" fill="#00E5FF" font-family="JetBrains Mono, monospace" font-size="8">NODE_02 // CORE</text>
+                      <rect x="278" y="100" width="114" height="26" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+                      <text x="290" y="116" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="8">NODE_03 // DIAG</text>
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="lab-media-col">
+                  <div class="lab-photo-slot" data-slot="lab-it-network">
+                    <div class="slot-reticle slot-tl" aria-hidden="true"></div>
+                    <div class="slot-reticle slot-tr" aria-hidden="true"></div>
+                    <div class="slot-reticle slot-bl" aria-hidden="true"></div>
+                    <div class="slot-reticle slot-br" aria-hidden="true"></div>
+                    <div class="slot-placeholder-content">
+                      <i data-lucide="camera" class="slot-icon" aria-hidden="true"></i>
+                      <span class="slot-code">IMG_SLOT // 03_IT_NETWORKS</span>
+                      <span class="slot-caption">Область для фотографії IT-лабораторії (.lab-photo-slot)</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- LAB 04 -->
+            <article class="lab-card" data-lab-index="04">
+              <div class="lab-card-header">
+                <span class="lab-code">04 // СИСТЕМИ БЕЗПЕКИ ТА АВТОМАТИКИ</span>
+                <span class="lab-status">
+                  <span class="status-dot-copper" aria-hidden="true"></span>
+                  ZONES ARMED
+                </span>
+              </div>
+
+              <div class="lab-card-grid">
+                <div class="lab-info-col">
+                  <h3 class="lab-title">Охоронно-пожежні комплекси, датчики та контролери</h3>
+                  <p class="lab-desc">
+                    Практичний монтаж і пусконалагодження систем відеоспостереження, контролю доступу, охоронно-пожежної сигналізації, промислової автоматики, холодильних і кліматичних контролерів.
+                  </p>
+
+                  <div class="lab-spec-chips">
+                    <span class="lab-chip">IP-відеоспостереження</span>
+                    <span class="lab-chip">СКУД та сигналізація</span>
+                    <span class="lab-chip">Контролери автоматики</span>
+                  </div>
+
+                  <!-- Stylized Technical Schematic SVG 04: Security Zones & PLC -->
+                  <div class="lab-schematic" aria-hidden="true">
+                    <svg viewBox="0 0 420 150" fill="none" xmlns="http://www.w3.org/2000/svg" class="schematic-svg">
+                      <defs>
+                        <pattern id="grid-04" width="20" height="20" patternUnits="userSpaceOnUse">
+                          <path d="M 20 0 L 0 0 0 20" stroke="rgba(255,255,255,0.05)" stroke-width="0.75"/>
+                        </pattern>
+                      </defs>
+                      <rect width="420" height="150" fill="url(#grid-04)"/>
+                      <!-- Central Security Hub -->
+                      <rect x="164" y="45" width="92" height="60" stroke="#00E5FF" stroke-width="1.2"/>
+                      <rect x="172" y="53" width="76" height="44" stroke="rgba(0,229,255,0.3)" stroke-width="0.8"/>
+                      <text x="180" y="73" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="8">HUB / PLC</text>
+                      <text x="180" y="86" fill="#00E5FF" font-family="JetBrains Mono, monospace" font-size="7">24V DC OK</text>
+                      <!-- Sensor Loops -->
+                      <path d="M164 60 L108 60 L82 36 L44 36" stroke="#00E5FF" stroke-width="1"/>
+                      <path d="M164 90 L108 90 L82 114 L44 114" stroke="#FF5A1F" stroke-width="1"/>
+                      <path d="M256 60 L312 60 L338 36 L376 36" stroke="#00E5FF" stroke-width="1"/>
+                      <path d="M256 90 L312 90 L338 114 L376 114" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+                      <!-- Corner Sensor Nodes -->
+                      <circle cx="44" cy="36" r="10" stroke="#00E5FF" stroke-width="1"/>
+                      <circle cx="44" cy="36" r="3" fill="#00E5FF"/>
+                      <text x="24" y="18" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="7">CAM_IP_01</text>
+
+                      <circle cx="44" cy="114" r="10" stroke="#FF5A1F" stroke-width="1"/>
+                      <circle cx="44" cy="114" r="3" fill="#FF5A1F"/>
+                      <text x="24" y="140" fill="#FF5A1F" font-family="JetBrains Mono, monospace" font-size="7">FIRE_LOOP</text>
+
+                      <circle cx="376" cy="36" r="10" stroke="#00E5FF" stroke-width="1"/>
+                      <circle cx="376" cy="36" r="3" fill="#00E5FF"/>
+                      <text x="342" y="18" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="7">RFID_GATE</text>
+
+                      <circle cx="376" cy="114" r="10" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+                      <circle cx="376" cy="114" r="3" fill="#F8FAFC"/>
+                      <text x="340" y="140" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="7">HVAC_CTRL</text>
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="lab-media-col">
+                  <div class="lab-photo-slot" data-slot="lab-security-automation">
+                    <div class="slot-reticle slot-tl" aria-hidden="true"></div>
+                    <div class="slot-reticle slot-tr" aria-hidden="true"></div>
+                    <div class="slot-reticle slot-bl" aria-hidden="true"></div>
+                    <div class="slot-reticle slot-br" aria-hidden="true"></div>
+                    <div class="slot-placeholder-content">
+                      <i data-lucide="camera" class="slot-icon" aria-hidden="true"></i>
+                      <span class="slot-code">IMG_SLOT // 04_SECURITY_PLC</span>
+                      <span class="slot-caption">Область для фотографії стендів безпеки та автоматики (.lab-photo-slot)</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 5: COMMUNITY, ADMISSIONS COMMISSION & ONLINE APPLICATION
+         =================================================================== -->
+    <section class="admissions-section" id="admissions" data-section-theme="dark">
+      <div class="container">
+
+        <!-- Official Resources & Community Banner -->
+        <div class="community-grid">
+          <a href="https://kple.km.ua/" target="_blank" rel="noopener noreferrer" class="resource-card resource-portal">
+            <div class="resource-top">
+              <span class="mono-tag">ОФІЦІЙНИЙ ВЕБПОРТАЛ</span>
+              <i data-lucide="external-link" class="resource-arrow" aria-hidden="true"></i>
+            </div>
+            <h3 class="resource-title">kple.km.ua</h3>
+            <p class="resource-desc">
+              Нормативні документи, розклад, актуальні правила прийому, новини навчального процесу та відкрита документація закладу.
+            </p>
+            <span class="resource-cta-text">
+              Перейти на офіційний сайт
+              <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+            </span>
+          </a>
+
+          <a href="https://kple.km.ua/" target="_blank" rel="noopener noreferrer" class="resource-card resource-facebook">
+            <div class="resource-top">
+              <span class="mono-tag">СПІЛЬНОТА ТА ПОДІЇ</span>
+              <span class="fb-icon-wrap" aria-hidden="true">
+                <i data-lucide="facebook"></i>
+              </span>
+            </div>
+            <h3 class="resource-title">Офіційна спільнота ХПЛЕ у Facebook</h3>
+            <p class="resource-desc">
+              Слідкуйте за анонсами Днів відкритих дверей, фотозвітами з виробничих майстерень, технічними конкурсами та щоденним життям студентів. Перехід доступний через офіційний портал kple.km.ua.
+            </p>
+            <span class="resource-cta-text">
+              Відкрити портал та спільноту
+              <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+            </span>
+          </a>
+        </div>
+
+        <!-- Admissions Commission + Online Application Form -->
+        <div class="admissions-split" id="contacts">
+
+          <!-- Left Column: Contacts & Schedule -->
+          <div class="contacts-column">
+            <h2 class="section-heading-dark reveal-heading">Приймальна комісія ХПЛЕ</h2>
+            <p class="contacts-intro">
+              Звертайтеся за консультацією щодо вибору професії, подачі документів та екскурсії навчальними лабораторіями.
+            </p>
+
+            <div class="contact-rows">
+              <div class="contact-row">
+                <div class="contact-icon-box" aria-hidden="true">
+                  <i data-lucide="map-pin"></i>
+                </div>
+                <div class="contact-data">
+                  <span class="contact-label">АДРЕСА ЛІЦЕЮ</span>
+                  <span class="contact-value">м. Хмельницький, вул. Тернопільська, 40/1</span>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <div class="contact-icon-box" aria-hidden="true">
+                  <i data-lucide="phone"></i>
+                </div>
+                <div class="contact-data">
+                  <span class="contact-label">ТЕЛЕФОНИ ПРИЙМАЛЬНОЇ КОМІСІЇ</span>
+                  <div class="contact-phones">
+                    <a href="tel:+380382675052" class="contact-link">+38 (0382) 67-50-52</a>
+                    <a href="tel:+380971367679" class="contact-link">+38 (097) 136-76-79</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <div class="contact-icon-box" aria-hidden="true">
+                  <i data-lucide="mail"></i>
+                </div>
+                <div class="contact-data">
+                  <span class="contact-label">ЕЛЕКТРОННА ПОШТА</span>
+                  <a href="mailto:kmple@hple18.ukr.education" class="contact-link">kmple@hple18.ukr.education</a>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <div class="contact-icon-box" aria-hidden="true">
+                  <i data-lucide="clock"></i>
+                </div>
+                <div class="contact-data">
+                  <span class="contact-label">ГРАФІК РОБОТИ КОМІСІЇ</span>
+                  <span class="contact-value">Пн–Пт: 08:30 — 17:00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Online Application Form -->
+          <div class="form-column" id="application-form">
+            <div class="form-panel">
+              <div class="form-panel-header">
+                <h3 class="form-title">Онлайн-заявка абітурієнта</h3>
+                <span class="form-status-badge">
+                  <span class="status-dot-cyan" aria-hidden="true"></span>
+                  ONLINE
+                </span>
+              </div>
+
+              <form id="applicant-form" class="applicant-form" novalidate>
+                <div class="field-group">
+                  <label for="applicant-name" class="field-label">Ім'я та прізвище</label>
+                  <input
+                    type="text"
+                    id="applicant-name"
+                    name="fullName"
+                    class="field-input"
+                    placeholder="Олександр Коваленко"
+                    autocomplete="name"
+                    required
+                  >
+                  <span class="field-error" id="error-name" role="alert"></span>
+                </div>
+
+                <div class="field-group">
+                  <label for="applicant-phone" class="field-label">Номер телефону</label>
+                  <input
+                    type="tel"
+                    id="applicant-phone"
+                    name="phone"
+                    class="field-input field-mono"
+                    placeholder="+38 (0__) ___-__-__"
+                    autocomplete="tel"
+                    required
+                  >
+                  <span class="field-error" id="error-phone" role="alert"></span>
+                </div>
+
+                <div class="field-group">
+                  <span class="field-label" id="base-label">База вступу</span>
+                  <div class="base-segmented" role="radiogroup" aria-labelledby="base-label">
+                    <label class="segment-option">
+                      <input type="radio" name="admissionBase" value="9" checked>
+                      <span class="segment-face">Після 9 класу <small>3 роки</small></span>
+                    </label>
+                    <label class="segment-option">
+                      <input type="radio" name="admissionBase" value="11">
+                      <span class="segment-face">Після 11 класу <small>1,5 роки</small></span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="applicant-profession" class="field-label">Вибір професії</label>
+                  <div class="select-wrap">
+                    <select id="applicant-profession" name="profession" class="field-select" required>
+                      <option value="">Оберіть технічну професію зі списку</option>
+                    </select>
+                    <i data-lucide="chevron-down" class="select-chevron" aria-hidden="true"></i>
+                  </div>
+                  <span class="field-error" id="error-profession" role="alert"></span>
+                </div>
+
+                <button type="submit" class="btn-tesla btn-tesla-primary btn-full btn-submit">
+                  <span>Зареєструвати заявку</span>
+                  <i data-lucide="send" aria-hidden="true"></i>
+                </button>
+
+                <p class="form-note">
+                  Дані передаються до приймальної комісії ХПЛЕ для зворотного зв'язку та консультації щодо подачі оригіналів документів.
+                </p>
+              </form>
+
+              <!-- Technical Registration Confirmation State -->
+              <div class="form-success-panel" id="form-success-panel" aria-live="polite" hidden>
+                <div class="success-head">
+                  <span class="success-badge">
+                    <i data-lucide="check-circle-2" aria-hidden="true"></i>
+                    STATUS: REGISTERED
+                  </span>
+                  <span class="success-ref" id="success-ref-id">KPLE-2026-0000</span>
+                </div>
+                <h4 class="success-title">Заявку абітурієнта успішно зареєстровано</h4>
+                <p class="success-desc">
+                  Представник приймальної комісії зв'яжеться з вами за вказаним номером у робочий час для підтвердження консультації.
+                </p>
+                <dl class="success-receipt" id="success-receipt"></dl>
+                <button type="button" class="btn-tesla btn-tesla-ghost btn-full" id="form-reset-btn">
+                  Подати ще одну заявку
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-row">
+        <div class="footer-brand">
+          <span class="brand-code">ХПЛЕ <span class="brand-sep">//</span> 1975</span>
+          <p class="footer-legal">Державний навчальний заклад «Хмельницький професійний ліцей електроніки»</p>
+        </div>
+
+        <div class="footer-links">
+          <a href="#professions" class="footer-link">Професії</a>
+          <a href="#laboratories" class="footer-link">Лабораторії</a>
+          <a href="#admission-terms" class="footer-link">Умови вступу</a>
+          <a href="https://kple.km.ua/" target="_blank" rel="noopener noreferrer" class="footer-link">kple.km.ua</a>
+        </div>
+
+        <div class="footer-meta">
+          <span>ХМЕЛЬНИЦЬКИЙ, ВУЛ. ТЕРНОПІЛЬСЬКА, 40/1</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Live Technical Toast Notification -->
+  <div class="tech-toast" id="tech-toast" role="status" aria-live="polite" aria-hidden="true">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <div class="toast-content">
+      <span class="toast-title" id="toast-title">SYS // ЗАЯВКУ ПРИЙНЯТО</span>
+      <span class="toast-msg" id="toast-msg"></span>
+    </div>
+    <button type="button" class="toast-close" id="toast-close" aria-label="Закрити сповіщення">
+      <i data-lucide="x" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <!-- Reliable CDN Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+
+  <script src="canvas.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
